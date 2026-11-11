@@ -7,6 +7,9 @@
 | 2026-09-29 | majie | ad UPDATE_ORDER_FROM_OP （CN DN DVR DVP TI TO US WFDN ） | V2.0 |
 | 2026-10-08 | majie      | add PRS/EPF Buy demo json | V2.0 |
 | 2026-10-21 | majie | 1. [update switch OP pull](#switch-op-pull)   workflowCode wf04->wf06 <br />2.[update switch 5.3 UPDATE_WORKFLOW](#switch-update-workflow) add SW wf09<br />3.[update withdrawal 4.1](#withdrawal-4-1) ，New return field added eg： { "bankAccountNo": "8007482524", "bankCode": "CIBBMYKL",} | V2.0 |
+| 2026-11-10 | majie |  | V2.0 |
+
+
 
 
 
@@ -2586,3 +2589,1149 @@ response
   ]
 }
 ```
+
+### 7.v1 api update v2
+
+#### 7.1 CLIENT_ONBOARDING (New account opening)
+
+// New account opening
+
+dev 
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+	"type": "CLIENT_ONBOARDING",
+	"version": "1.0",
+	"requestId": "op-v1-508046-20261111",
+	"timestamp": "1794379759936",
+	"request": 
+		{ 
+			"onboarding_mail": {
+				"client_code": "P02160",
+				"branch": "S51",
+				"client_name": "PHUA YNG SHING",
+				"client_email": "edmond.uwealth@gmail.com",
+				"new_ic": "981124-56-5494",
+				"old_ic": "",
+				"dob": "19981124",
+				"client_tel": "0172997412",
+				"non_uwealth_clnt": 1,
+				"client_type": "01",
+				"is_wrap": 0,
+				"client_wrap_code": "",
+				"client_non_wrap_code": "",
+				"bfe_code": "BBC005",
+				"bfe_name": "Tang Zhen Han",
+				"bfe_email": "edmond.uwealth@gmail.com\r\n",
+				"SAF_data": "[]",
+				"is_bond": 0
+			},
+			"MstClient": {
+				"code": "P02160",
+				"client_name": "PHUA YNG SHING",
+				"new_ic": "981124-56-5494",
+				"old_ic": "",
+				"email": "edmond.uwealth@gmail.com",
+				"mobile": "0172997412",
+				"dob": "1998-11-24T00:00:00",
+				"addr1": "",
+				"addr2": "",
+				"addr3": "",
+				"addr4": "",
+				"addr5": "",
+				"postcode": "53300",
+				"state": "",
+				"city": "",
+				"country": "MY",
+				"clnt_type": "01",
+				"si": 0,
+				"risk_profile": "",
+				"OP_ip": ""
+			},
+			"MstClient2": {
+				"Code": "P02160",
+				"RiskStatus": "Low"
+			},
+			"MstClntPrd2": [
+				{
+					"code": "P02160",
+					"acct_no": "WO",
+					"prod_code": "WO",
+					"client_code": "P02160WO",
+					"branch": "S51",
+					"BFECode": "BBC005",
+					"date_open": "2026-04-10T18:54:26.777",
+					"wrap_code": "",
+					"e_bank": "",
+					"e_bank_acc": "",
+					"auto_deduct": 0
+				}
+			],
+			"MstClntFBank": [],
+			"MstJointAcct": []
+		}
+
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": {
+    "clientCode": "P02160"
+  }
+}
+```
+
+#### 7.1 CLIENT_ONBOARDING (Existing clientcoverage )
+
+dev
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+  "type": "CLIENT_ONBOARDING",
+  "version": "1.0",
+  "requestId": "op-v1-508046-20261111",
+  "timestamp": "1794379759936",
+  "request": {
+    "onboarding_mail": {
+      "client_code": "N02035",
+      "branch": "011",
+      "client_name": "NG LAI FONG",
+      "client_email": "jnlaifong@hotmail.com",
+      "new_ic": "560621-10-6576",
+      "old_ic": "",
+      "dob": "19560621",
+      "client_tel": "60198622548",
+      "non_uwealth_clnt": 0,
+      "client_type": "01",
+      "is_wrap": 1,
+      "client_wrap_code": "N02035WW",
+      "client_non_wrap_code": "N02035WWN",
+      "bfe_code": "A07AD",
+      "bfe_name": "Yap Hon Loong",
+      "bfe_email": "allenyap@uobkayhian.com",
+      "SAF_data": "[{\"qQuestionId\":601,\"qSelectionId\":52,\"AnswerValue\":\"High-Net-Worth Individual: An individual whose total net joint assets with his or her spouse or child, exceeding RM3 million or its equivalent in foreign currencies, provided that the net value of the primary residence^ of the individual with his or her spouse or child contribute not more than RM1 million of the total net assets.\\r\\n^”Net value of primary residence” means a value after deducting any outstanding amounts in respect of any credit facility that is secured for the primary residence from the estimated fair market value of the primary residence.\",\"Score\":0},{\"qQuestionId\":701,\"qSelectionId\":1,\"AnswerValue\":\"\",\"Score\":1},{\"qQuestionId\":702,\"qSelectionId\":3,\"AnswerValue\":\"\",\"Score\":3},{\"qQuestionId\":703,\"qSelectionId\":4,\"AnswerValue\":\"\",\"Score\":4},{\"qQuestionId\":704,\"qSelectionId\":4,\"AnswerValue\":\"\",\"Score\":4},{\"qQuestionId\":705,\"qSelectionId\":4,\"AnswerValue\":\"\",\"Score\":4},{\"qQuestionId\":706,\"qSelectionId\":3,\"AnswerValue\":\"\",\"Score\":3},{\"qQuestionId\":707,\"qSelectionId\":3,\"AnswerValue\":\"\",\"Score\":3},{\"qQuestionId\":708,\"qSelectionId\":4,\"AnswerValue\":\"\",\"Score\":4},{\"qQuestionId\":709,\"qSelectionId\":4,\"AnswerValue\":\"\",\"Score\":4},{\"qQuestionId\":710,\"qSelectionId\":3,\"AnswerValue\":\"\",\"Score\":3}]",
+      "is_bond": 1
+    },
+    "MstClient": {
+      "code": "N02035",
+      "client_name": "NG LAI FONG",
+      "new_ic": "560621-10-6576",
+      "old_ic": "",
+      "email": "jnlaifong@hotmail.com",
+      "mobile": "60198622548",
+      "dob": "1956-06-21T00:00:00",
+      "addr1": "",
+      "addr2": "",
+      "addr3": "",
+      "addr4": "",
+      "addr5": "",
+      "postcode": "88300",
+      "state": "Sabah",
+      "city": "",
+      "country": "MY",
+      "clnt_type": "01",
+      "si": 1,
+      "risk_profile": "3",
+      "OP_ip": ""
+    },
+    "MstClient2": {
+      "Code": "N02035",
+      "RiskStatus": "Low"
+    },
+    "MstClntPrd2": [
+      {
+        "code": "N02035",
+        "acct_no": "WW",
+        "prod_code": "WW",
+        "client_code": "N02035WW",
+        "branch": "011",
+        "BFECode": "A07AD",
+        "date_open": "2026-04-10T18:21:49.433",
+        "wrap_code": "WP00000200",
+        "e_bank": "HBMBMYKL",
+        "e_bank_acc": "392602033888",
+        "auto_deduct": 1
+      },
+      {
+        "code": "N02035",
+        "acct_no": "WWN",
+        "prod_code": "WWN",
+        "client_code": "N02035WWN",
+        "branch": "011",
+        "BFECode": "A07AD",
+        "date_open": "2026-04-10T18:21:49.433",
+        "wrap_code": "",
+        "e_bank": "HBMBMYKL",
+        "e_bank_acc": "392602033888",
+        "auto_deduct": 0
+      }
+    ],
+    "MstClntFBank": [],
+    "MstJointAcct": []
+  }
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": {
+    "clientCode": "N02035"
+  }
+}
+```
+
+
+
+#### 7.2 API-update_client_api 
+
+dev 
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+  "type": "CLIENT_UPDATE",
+  "version": "1.0",
+  "requestId": "op-v1-client-other-update-20261111",
+  "timestamp": "1794379759936",
+  "request": {
+    "client": "A00001",
+    "MstClient": {
+      "code": "A00001",
+      "client_name": "ANG CHIEN MEI",
+      "new_ic": "840310-14-5232",
+      "old_ic": "",
+      "email": "angchienmei@yahoo.com",
+      "mobile": "60123881235",
+      "dob": "1984-03-10T00:00:00",
+      "addr1": "45 JALAN SP 3 TAMAN SRI PUTRA",
+      "addr2": "",
+      "addr3": "",
+      "addr4": "",
+      "addr5": "",
+      "postcode": "47000",
+      "state": "SEL",
+      "city": "SUNGAI BULOH",
+      "country": "MY",
+      "clnt_type": "01",
+      "si": 0,
+      "risk_profile": "2",
+      "OP_ip": "10.10.30.212"
+    },
+    "MstClient2": {
+      "Code": "A00001",
+      "RiskStatus": "LOW",
+      "OP_ip": "10.10.30.212"
+    },
+    "MstClntPrd2": [
+      {
+        "code": "A00001",
+        "acct_no": "WW",
+        "prod_code": "WW",
+        "client_code": "A00001WW",
+        "branch": "S51",
+        "BFECode": "BSB002",
+        "date_open": "2020-04-27T00:00:00",
+        "wrap_code": "WP00000015",
+        "e_bank": "HBMBMYKL",
+        "e_bank_acc": "357028844108",
+        "auto_deduct": 1,
+        "OP_ip": "10.10.30.212"
+      }
+    ],
+    "MstClntFBank": [
+      {
+        "client": "A00001WW",
+        "client_name": "Principal Asset Management Berhad - Client Trust Account",
+        "currency": "AUD",
+        "bank_code": "CIBBMYKL",
+        "bank_subcode": "",
+        "bank_name": "CIMB BANK BERHAD",
+        "bank_acc": "860559641250",
+        "bank_addr1": "18th Floor Menara CIMB Jalan Stesen Sent",
+        "bank_addr2": "ral 2 Kuala Lumpur Sentral 50470 Kuala L",
+        "bank_addr3": "umpur",
+        "bank_addr4": "",
+        "bank_addr5": "",
+        "int_bank_code": "",
+        "int_bank_name": "",
+        "int_bank_acc": "",
+        "OP_ip": "10.10.30.212"
+      }
+    ],
+    "TempObj": {
+      "si": 0,
+      "OP_ip": "10.10.30.212"
+    }
+  }
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": {
+    "clientCode": "A00001"
+  }
+}
+```
+
+#### 7.3 API-get_rsp_client_trust
+
+dev
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+  "type": "RSP_ACTIVE_QUERY",
+  "version": "1.0",
+  "requestId": "op-v1-get_active_rsp_record-20261111",
+  "timestamp": "1794379759936",
+  "request": {
+    "pageNo": 1,
+    "pageSize": 2
+  }
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": {
+    "totalCount": 410,
+    "page": [
+      {
+        "rsp_no": "RP210519114152453778",
+        "rsp_type": "F",
+        "client_code": "C00220WWN",
+        "fund_id": "F000000ANK",
+        "fund_curr_code": "MYR",
+        "payment_curr_code": "MYR",
+        "failed_payment_count": 0,
+        "renew_count": 39,
+        "date_renewed": "2026-05-18 14:50:40.000",
+        "client_bank_no": "CB210519112518318525",
+        "rsp_amt": "100.00",
+        "rsp_charge_percentage": null,
+        "rsp_charge_amount": null,
+        "dividend_instruction": "R",
+        "completion_date": "2021-08-18 11:56:57.043"
+      },
+      {
+        "rsp_no": "RP210603091905909317",
+        "rsp_type": "F",
+        "client_code": "J00019WW",
+        "fund_id": "F000000AJQ",
+        "fund_curr_code": "MYR",
+        "payment_curr_code": "MYR",
+        "failed_payment_count": 0,
+        "renew_count": 59,
+        "date_renewed": "2026-05-18 14:50:40.000",
+        "client_bank_no": "CB210602095843579513",
+        "rsp_amt": "110.00",
+        "rsp_charge_percentage": "3.00",
+        "rsp_charge_amount": "3.20",
+        "dividend_instruction": "R",
+        "completion_date": "2026-01-21 10:16:20.370"
+      }
+    ]
+  }
+}
+```
+
+
+
+#### 7.4 API-get_emandate_record
+
+dev
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+  "type": "RSP_MANDATE_QUERY",
+  "version": "1.0",
+  "requestId": "op-v1-get_emandate_record-20261111",
+  "timestamp": "1794379759936",
+  "request": {
+    "pageNo": 1,
+    "pageSize": 2
+  }
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": {
+    "totalCount": 520,
+    "page": [
+      {
+        "client_bank_no": "CB210503084241290358",
+        "client_code": "T00006WW",
+        "fpx_bank_code": "MB2U0227",
+        "email": "joetiong.uwealth@gmail.com",
+        "max_limit": "200.00",
+        "frequency_type": "MT",
+        "max_frequency": 1,
+        "payment_no": "PY210503084423597206"
+      },
+      {
+        "client_bank_no": "CB210503172157637357",
+        "client_code": "T00006WW",
+        "fpx_bank_code": "MB2U0227",
+        "email": "joetiong.uwealth@gmail.com",
+        "max_limit": "100.00",
+        "frequency_type": "MT",
+        "max_frequency": 1,
+        "payment_no": "PY210503172132960130"
+      }
+    ]
+  }
+}
+```
+
+
+
+#### 7.5 API-get_rsp_client_trust  
+
+dev
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+  "type": "RSP_TRUST_QUERY",
+  "version": "1.0",
+  "requestId": "op-v1-get_rsp_client_trust-20261111",
+  "timestamp": "1794379759936",
+  "request": {
+    "pageNo": 1,
+    "pageSize": 2
+  }
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": {
+    "totalCount": 633,
+    "page": [
+      {
+        "client_code": "A00031WWN",
+        "branch": "017",
+        "trust_no": "TR210326140656080434",
+        "currency": "MYR"
+      },
+      {
+        "client_code": "A00033WWN",
+        "branch": "S51",
+        "trust_no": "TR210316122109849940",
+        "currency": "MYR"
+      }
+    ]
+  }
+}
+```
+
+
+
+#### 7.6 API-insert_rsp_order  
+
+dev
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+  "type": "RSP_EXECUTION_RESULT",
+  "version": "1.0",
+  "requestId": "op-v1-488675-20261111",
+  "timestamp": "1794379759936",
+  "request": {
+    "rsp_no": "RP210912174005887579",
+    "TrnOrder": [
+      {
+        "order_no": "OD260316125700051009",
+        "order_grouping": "OG260316125700051009",
+        "fund_id": null,
+        "client_code": "C00278WW",
+        "branch": "S53",
+        "BFECode": "JJB035",
+        "BFESubCode": null,
+        "order_type": "DP",
+        "order_date": "2026-03-12 00:00:00",
+        "submission_date": null,
+        "portfolio_code": null,
+        "payment_mode_code": "",
+        "payment_curr_code": "MYR",
+        "fund_curr_code": null,
+        "unit": null,
+        "amount": -100,
+        "nav": null,
+        "total_charges": 2.12,
+        "net_amount": -97.88,
+        "curr_rate": 1,
+        "f_amount": -100,
+        "f_nav": null,
+        "f_total_charges": 2.12,
+        "f_net_amount": -97.88,
+        "m_curr_rate": 1,
+        "m_amount": -100,
+        "m_nav": 0,
+        "m_total_charges": 2.12,
+        "m_net_amount": -97.88,
+        "bank_code": null,
+        "bank_subcode": null,
+        "cheque_no": null,
+        "cheque_type": "FP",
+        "cheque_date": null,
+        "dividend_instruction": null,
+        "workflow_code": "WF00000010",
+        "confirmation_date": null,
+        "settlement_date": null,
+        "cooling_off_date": null,
+        "contract_no": null,
+        "rsp_no": "RP210912174005887579",
+        "OP_ip": "169.254.1.2",
+        "payment_no": null,
+        "order_remark": null,
+        "cob_subm_id": null,
+        "op_order_no": null
+      },
+      {
+        "order_no": "OD260316125700071907",
+        "order_grouping": "OG260316125700071907",
+        "fund_id": "F000013CFU",
+        "client_code": "C00278WW",
+        "branch": "S53",
+        "BFECode": "JJB035",
+        "BFESubCode": null,
+        "order_type": "B",
+        "order_date": "2026-03-12 00:00:00",
+        "submission_date": null,
+        "portfolio_code": null,
+        "payment_mode_code": "",
+        "payment_curr_code": "MYR",
+        "fund_curr_code": "MYR",
+        "unit": null,
+        "amount": 100,
+        "nav": null,
+        "total_charges": 2.12,
+        "net_amount": 97.88,
+        "curr_rate": 1,
+        "f_amount": 100,
+        "f_nav": null,
+        "f_total_charges": 2.12,
+        "f_net_amount": 97.88,
+        "m_curr_rate": 1,
+        "m_amount": 100,
+        "m_nav": 0,
+        "m_total_charges": 2.12,
+        "m_net_amount": 97.88,
+        "bank_code": null,
+        "bank_subcode": null,
+        "cheque_no": null,
+        "cheque_type": null,
+        "cheque_date": null,
+        "dividend_instruction": "R",
+        "workflow_code": "WF00000004",
+        "confirmation_date": null,
+        "settlement_date": null,
+        "cooling_off_date": null,
+        "contract_no": null,
+        "rsp_no": "RP210912174005887579",
+        "OP_ip": "169.254.1.2",
+        "payment_no": null,
+        "order_remark": null,
+        "cob_subm_id": null,
+        "op_order_no": null
+      }
+    ],
+    "TrnOrdCharges": [
+      {
+        "charge_no": "OC260316125700051009",
+        "charge_type": "S",
+        "order_no": "OD260316125700051009",
+        "percentage": 2,
+        "amount": 2.12,
+        "f_amount": 2.12,
+        "m_amount": 2.12,
+        "sst_amount": 0.16,
+        "f_sst_amount": 0.16,
+        "m_sst_amount": 0.16,
+        "OP_ip": "169.254.1.2"
+      },
+      {
+        "charge_no": "OC260316125700071907",
+        "charge_type": "S",
+        "order_no": "OD260316125700071907",
+        "percentage": 0,
+        "amount": 2.12,
+        "f_amount": 2.12,
+        "m_amount": 2.12,
+        "sst_amount": 0.16,
+        "f_sst_amount": 0.16,
+        "m_sst_amount": 0.16,
+        "OP_ip": "169.254.1.2"
+      }
+    ],
+    "TrnOrderPayment": {
+      "order_no": "OD260316125700071907",
+      "trust_item_no": "TI260316125700096310",
+      "workflow_code": "WF00000004",
+      "amount": 100,
+      "net_amount": 97.88,
+      "sales_charge": 2.12,
+      "OP_ip": "169.254.1.2"
+    },
+    "TrnTrustItem": {
+      "trust_item_no": "TI260316125700096310",
+      "trust_no": "TR210912224406447350",
+      "trust_date": "2026-03-12 00:00:00",
+      "gross_amount": -100,
+      "os_gross_amount": -100,
+      "nett_amount": -97.88,
+      "os_nett_amount": -97.88,
+      "m_gross_amount": -100,
+      "m_os_gross_amount": -100,
+      "m_nett_amount": -97.88,
+      "m_os_nett_amount": -97.88,
+      "currency": "MYR",
+      "curr_rate": 1,
+      "trust_item_type": "DP",
+      "order_no": "OD260316125700051009",
+      "contract_no": "",
+      "trust_remark": "",
+      "OP_ip": "169.254.1.2"
+    },
+    "TrnTrustItemCart": {
+      "trust_item_no": "TI260316125700096310",
+      "trust_no": "TR210912224406447350",
+      "trust_date": "2026-03-12 00:00:00",
+      "gross_amount": -100,
+      "os_gross_amount": 0,
+      "nett_amount": -97.88,
+      "os_nett_amount": 0,
+      "m_gross_amount": -100,
+      "m_os_gross_amount": 0,
+      "m_nett_amount": -97.88,
+      "m_os_nett_amount": 0,
+      "currency": "MYR",
+      "curr_rate": 1,
+      "trust_item_type": "DP",
+      "order_no": "OD260316125700051009",
+      "contract_no": "",
+      "trust_remark": "",
+      "OP_ip": "169.254.1.2"
+    },
+    "TrnTrustItemDetail": {
+      "trust_item_detail_no": "TD260316125700051009",
+      "trust_item_no": "TI260316125700096310",
+      "receipt_no": null,
+      "contract_no": "",
+      "branch": "S53",
+      "receipt_date": "2026-03-12 00:00:00",
+      "receipt_amount": 100,
+      "m_receipt_amount": 100,
+      "remark": "",
+      "OP_ip": "169.254.1.2"
+    },
+    "TrnRSP": {
+      "rsp_no": "RP210912174005887579",
+      "failed_payment_count": 0,
+      "renew_count": 54,
+      "date_renewed": "2026-03-16 12:37:12",
+      "rsp_status": "A",
+      "OP_ip": "169.254.1.2"
+    }
+  }
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": {
+    "rspNo": "RP210912174005887579",
+    "orders": [
+      {
+        "uwOrderNo": "OD260316125700051009",
+        "success": true
+      },
+      {
+        "uwOrderNo": "OD260316125700071907",
+        "success": true
+      }
+    ]
+  }
+}
+```
+
+
+
+#### 7.6 API-insert_rsp_order  (reject )
+
+dev
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+  "type": "RSP_EXECUTION_RESULT",
+  "version": "1.0",
+  "requestId": "op-v1-488686-20261111",
+  "timestamp": "1794379759936",
+  "request": {
+    "rsp_no": "RP240329170344126473",
+    "TrnRSP": {
+      "rsp_no": "RP240329170344126473",
+      "failed_payment_count": 1,
+      "renew_count": 22,
+      "date_renewed": "2026-02-16 09:34:33",
+      "rsp_status": "A",
+      "OP_ip": "169.254.1.2"
+    },
+    "rejection_order": {
+      "client_code": "L00383WW",
+      "client_name": "LEE MUN KEAT",
+      "client_email": "leemk@leeflowerfarm.com.my",
+      "bfe_code": "AIP013",
+      "bfe_name": "Oh Teik Oon",
+      "bfe_email": "teikoon.oh@gmail.com",
+      "rsp_no": "RP240329170344126473",
+      "rsp_type": "F",
+      "fund_name": "AmDynamic Allocator",
+      "payment_curr_code": "MYR",
+      "rsp_amount": 1000,
+      "OP_ip": "169.254.1.2"
+    }
+  }
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": {
+    "rspNo": "RP240329170344126473",
+    "orders": []
+  }
+}
+```
+
+#### 7.7 API-process_fund_info_api
+
+dev 
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+  "type": "FUND_INFO_UPSERT",
+  "version": "1.0",
+  "requestId": "op-v1-506736-20261111",
+  "timestamp": "1794379759936",
+  "request": {
+    "fund_id": "F00001PX1C",
+    "fundInfo": {
+      "action": "UPD",
+      "fund_name": "United Money Market Fund Class KC",
+      "active_status": "1",
+      "OP_ip": "169.254.1.2",
+      "trustee_name": "N/A",
+      "fund_category": "M",
+      "epf_approval": "False",
+      "shariah_compliant": "0",
+      "prs_indicator": "False",
+      "subscription_processing_days": 0,
+      "redemption_processing_days": 1,
+      "cooling_off_days": 0,
+      "date_close": "3000-01-01T00:00:00",
+      "date_maturity": "3000-01-01T00:00:00",
+      "div_instruction": "R",
+      "intra_avail": "True",
+      "wholesales": "0",
+      "exit_fee_from": 0,
+      "exit_fee_to": 0,
+      "cut_off_time": "0001-01-01T00:00:00"
+    },
+    "fundCharges": [
+      {
+        "charges_type": "FC00000002",
+        "charges_perc": 0.01,
+        "charges_amt": 0,
+        "OP_ip": "169.254.1.2"
+      }
+    ],
+    "fundHoliday": null,
+    "fundInvestment": null,
+    "fundPrice": null
+  }
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": {
+    "fund_id": "F00001PX1C"
+  }
+}
+```
+
+
+
+#### 7.8 API-process_fund_price_api
+
+dev 
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+  "type": "FUND_NAV_UPSERT",
+  "version": "1.0",
+  "requestId": "op-v1-507405-20261111",
+  "timestamp": "1794379759936",
+  "request": {
+    "fund_id": "FN00003074",
+    "fund_price": 0.5682,
+    "dealing_date": "2026-04-09T00:00:00",
+    "OP_ip": "169.254.1.2"
+  }
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": {
+    "fund_id": "FN00003074",
+    "dealing_date": "2026-04-09"
+  }
+}
+```
+
+
+
+
+
+#### 7.9 API-get_pymt_gateway_record 
+
+
+
+dev 
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+  "type": "RSP_PAYMENT_CONTEXT_QUERY",
+  "version": "1.0",
+  "requestId": "op-v1-get_pymt_gateway_record-20261111",
+  "timestamp": "1794379759936",
+  "request": {}
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": {
+    "ADmessage": [
+      {
+        "payment_no": "PY210502185738324382",
+        "reference_no": "CB210502185803636106",
+        "message_content": "||MB2U0227|sedek.uwealth@gmail.com|01,60166669751,1,MT,020521,|870308045029,1|||01|AD|RSP|01|EX00011052|PY210502185738324382|SE00043255|CB210502185803636106|20210502185738|30000.00|MYR|7.0",
+        "message_type": "AD"
+      }
+    ],
+    "vvMapping": [
+      {
+        "payment_gateway_bank_code": "ABB0233",
+        "beneficial_bank_code": "PHBMMYKL"
+      },
+      {
+        "payment_gateway_bank_code": "ABMB0212",
+        "beneficial_bank_code": "MFBBMYKL"
+      }
+    ]
+  }
+}
+```
+
+#### 7.10 API-currency_conversion
+
+dev
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+  "type": "CURRENCY_CONVERSION",
+  "version": "1.0",
+  "requestId": "doc-op-currency-conversion-01",
+  "timestamp": 1793592000000,
+  "request": [
+    {
+      "OP_PK_ID": "STM*250906507",
+      "UW_order_no": "OD250924102224000001",
+      "client_code": "V02000WW",
+      "BFECode": "A13AD",
+      "branch": "004",
+      "fund_id": "CUR*MYR*USD*MBBEMYKL",
+      "fund_currency": "USD",
+      "nav": 0,
+      "net_amount": 23582,
+      "m_net_amount": 98384.1,
+      "unit": 0,
+      "currency": "USD",
+      "currency_rate": 4.24052,
+      "m_currency_rate": 0.239693192713327,
+      "remark": "FRX: UT",
+      "type": "CN",
+      "workflow_code": "WF00000010",
+      "ref_no": "",
+      "dividend_date": null,
+      "ip_address": "169.254.64.228"
+    },
+    {
+      "OP_PK_ID": "STM*250906507X",
+      "UW_order_no": "OD250924102224000002",
+      "client_code": "V02000WW",
+      "BFECode": "A13AD",
+      "branch": "004",
+      "fund_id": "CUR*MYR*USD*MBBEMYKL",
+      "fund_currency": "MYR",
+      "nav": 0,
+      "net_amount": 100000,
+      "m_net_amount": 100000,
+      "unit": 0,
+      "currency": "MYR",
+      "currency_rate": 4.24052,
+      "m_currency_rate": 1,
+      "remark": "FRX: UT",
+      "type": "DN",
+      "workflow_code": "WF00000010",
+      "ref_no": "",
+      "dividend_date": null,
+      "ip_address": "169.254.64.228"
+    }
+  ]
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": [
+    {
+      "OP_PK_ID": "STM*250906507",
+      "UW_order_no": "OD250924102224000001",
+      "client_code": "V02000WW",
+      "BFECode": "A13AD",
+      "branch": "004",
+      "fund_id": "CUR*MYR*USD*MBBEMYKL",
+      "fund_currency": "USD",
+      "nav": 0,
+      "net_amount": 23582,
+      "m_net_amount": 98384.1,
+      "unit": 0,
+      "currency": "USD",
+      "currency_rate": 4.24052,
+      "m_currency_rate": 0.239693192713327,
+      "remark": "FRX: UT",
+      "type": "CN",
+      "workflow_code": "WF00000010",
+      "ref_no": "",
+      "dividend_date": null,
+      "ip_address": "169.254.64.228"
+    },
+    {
+      "OP_PK_ID": "STM*250906507X",
+      "UW_order_no": "OD250924102224000002",
+      "client_code": "V02000WW",
+      "BFECode": "A13AD",
+      "branch": "004",
+      "fund_id": "CUR*MYR*USD*MBBEMYKL",
+      "fund_currency": "MYR",
+      "nav": 0,
+      "net_amount": 100000,
+      "m_net_amount": 100000,
+      "unit": 0,
+      "currency": "MYR",
+      "currency_rate": 4.24052,
+      "m_currency_rate": 1,
+      "remark": "FRX: UT",
+      "type": "DN",
+      "workflow_code": "WF00000010",
+      "ref_no": "",
+      "dividend_date": null,
+      "ip_address": "169.254.64.228"
+    }
+  ]
+}
+```
+
+#### 7.11  API-auto_withdrawal 
+
+dev
+
+```http
+POST http://113.31.110.251:42157/openapi/fund/op/commands
+```
+
+request
+
+```json
+{
+  "type": "AUTO_WITHDRAWAL",
+  "version": "1.0",
+  "requestId": "doc-op-auto-withdrawal-synthetic-01",
+  "timestamp": "1793592000000",
+  "request": {
+    "OP_PK_ID": "DEV*260100115",
+    "UW_order_no": "OD260106195406004502",
+    "client_code": "L00922WWN",
+    "BFECode": "A07AB",
+    "branch": "011",
+    "fund_id": "XS3223766000",
+    "fund_currency": "USD",
+    "nav": 0,
+    "net_amount": 200,
+    "m_net_amount": 802.86,
+    "unit": 0,
+    "currency": "USD",
+    "currency_rate": 0.249109433774,
+    "m_currency_rate": 0.249109433774257,
+    "remark": "DI : Derivative Coupon Event - DEV*251100211|DVT*251100",
+    "type": "CN",
+    "workflow_code": "WF00000010",
+    "ref_no": "",
+    "dividend_date": null,
+    "ip_address": "169.254.1.2"
+}
+}
+```
+
+response
+
+```json
+{
+  "code": "0",
+  "error": null,
+  "success": true,
+  "data": [
+    {
+      "UW_order_no": "OD260106195406004502"
+    }
+  ]
+}
+```
+
