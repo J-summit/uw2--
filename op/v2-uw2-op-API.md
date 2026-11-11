@@ -7,7 +7,7 @@
 | 2026-09-29 | majie | ad UPDATE_ORDER_FROM_OP （CN DN DVR DVP TI TO US WFDN ） | V2.0 |
 | 2026-10-08 | majie      | add PRS/EPF Buy demo json | V2.0 |
 | 2026-10-21 | majie | 1. [update switch OP pull](#switch-op-pull)   workflowCode wf04->wf06 <br />2.[update switch 5.3 UPDATE_WORKFLOW](#switch-update-workflow) add SW wf09<br />3.[update withdrawal 4.1](#withdrawal-4-1) ，New return field added eg： { "bankAccountNo": "8007482524", "bankCode": "CIBBMYKL",} | V2.0 |
-| 2026-11-10 | majie |  | V2.0 |
+| 2026-11-10 | majie | 1. [CLIENT_ONBOARDING - New account opening](#client-onboarding-new)<br />2. [CLIENT_ONBOARDING - Existing client coverage](#client-onboarding-existing)<br />3. [API-update_client_api](#update-client-api)<br />4. [API-get_rsp_client_trust (RSP_ACTIVE_QUERY)](#rsp-active-query)<br />5. [API-get_emandate_record](#get-emandate-record)<br />6. [API-get_rsp_client_trust (RSP_TRUST_QUERY)](#rsp-trust-query)<br />7. [API-insert_rsp_order](#insert-rsp-order)<br />8. [API-insert_rsp_order (reject)](#insert-rsp-order-reject)<br />9. [API-process_fund_info_api](#process-fund-info-api)<br />10. [API-process_fund_price_api](#process-fund-price-api)<br />11. [API-get_pymt_gateway_record](#get-pymt-gateway-record)<br />12. [API-currency_conversion](#currency-conversion)<br />13. [API-auto_withdrawal](#auto-withdrawal) | V2.0 |
 
 
 
@@ -2592,7 +2592,7 @@ response
 
 ### 7.v1 api update v2
 
-#### 7.1 CLIENT_ONBOARDING (New account opening)
+#### 7.1 CLIENT_ONBOARDING (New account opening) <a id="client-onboarding-new"></a>
 
 // New account opening
 
@@ -2611,7 +2611,7 @@ request
 	"requestId": "op-v1-508046-20261111",
 	"timestamp": "1794379759936",
 	"request": 
-		{ 
+		[{
 			"onboarding_mail": {
 				"client_code": "P02160",
 				"branch": "S51",
@@ -2675,7 +2675,7 @@ request
 			],
 			"MstClntFBank": [],
 			"MstJointAcct": []
-		}
+		}]
 
 }
 ```
@@ -2687,13 +2687,13 @@ response
   "code": "0",
   "error": null,
   "success": true,
-  "data": {
+  "data": [{
     "clientCode": "P02160"
-  }
+  }]
 }
 ```
 
-#### 7.1 CLIENT_ONBOARDING (Existing clientcoverage )
+#### 7.1 CLIENT_ONBOARDING (Existing clientcoverage ) <a id="client-onboarding-existing"></a>
 
 dev
 
@@ -2709,7 +2709,7 @@ request
   "version": "1.0",
   "requestId": "op-v1-508046-20261111",
   "timestamp": "1794379759936",
-  "request": {
+  "request": [{
     "onboarding_mail": {
       "client_code": "N02035",
       "branch": "011",
@@ -2786,7 +2786,7 @@ request
     ],
     "MstClntFBank": [],
     "MstJointAcct": []
-  }
+  }]
 }
 ```
 
@@ -2797,15 +2797,15 @@ response
   "code": "0",
   "error": null,
   "success": true,
-  "data": {
+  "data": [{
     "clientCode": "N02035"
-  }
+  }]
 }
 ```
 
 
 
-#### 7.2 API-update_client_api 
+#### 7.2 API-update_client_api  <a id="update-client-api"></a>
 
 dev 
 
@@ -2821,7 +2821,7 @@ request
   "version": "1.0",
   "requestId": "op-v1-client-other-update-20261111",
   "timestamp": "1794379759936",
-  "request": {
+  "request": [{
     "client": "A00001",
     "MstClient": {
       "code": "A00001",
@@ -2890,7 +2890,7 @@ request
       "si": 0,
       "OP_ip": "10.10.30.212"
     }
-  }
+  }]
 }
 ```
 
@@ -2901,13 +2901,13 @@ response
   "code": "0",
   "error": null,
   "success": true,
-  "data": {
+  "data": [{
     "clientCode": "A00001"
-  }
+  }]
 }
 ```
 
-#### 7.3 API-get_rsp_client_trust
+#### 7.3 API-get_rsp_client_trust <a id="rsp-active-query"></a>
 
 dev
 
@@ -2923,10 +2923,9 @@ request
   "version": "1.0",
   "requestId": "op-v1-get_active_rsp_record-20261111",
   "timestamp": "1794379759936",
-  "request": {
-    "pageNo": 1,
-    "pageSize": 2
-  }
+  "request": [{
+
+  }]
 }
 ```
 
@@ -2937,7 +2936,7 @@ response
   "code": "0",
   "error": null,
   "success": true,
-  "data": {
+  "data": [{
     "totalCount": 410,
     "page": [
       {
@@ -2975,13 +2974,13 @@ response
         "completion_date": "2026-01-21 10:16:20.370"
       }
     ]
-  }
+  }]
 }
 ```
 
 
 
-#### 7.4 API-get_emandate_record
+#### 7.4 API-get_emandate_record <a id="get-emandate-record"></a>
 
 dev
 
@@ -2997,10 +2996,9 @@ request
   "version": "1.0",
   "requestId": "op-v1-get_emandate_record-20261111",
   "timestamp": "1794379759936",
-  "request": {
-    "pageNo": 1,
-    "pageSize": 2
-  }
+  "request": [{
+
+  }]
 }
 ```
 
@@ -3011,7 +3009,7 @@ response
   "code": "0",
   "error": null,
   "success": true,
-  "data": {
+  "data": [{
     "totalCount": 520,
     "page": [
       {
@@ -3035,13 +3033,13 @@ response
         "payment_no": "PY210503172132960130"
       }
     ]
-  }
+  }]
 }
 ```
 
 
 
-#### 7.5 API-get_rsp_client_trust  
+#### 7.5 API-get_rsp_client_trust   <a id="rsp-trust-query"></a>
 
 dev
 
@@ -3057,10 +3055,9 @@ request
   "version": "1.0",
   "requestId": "op-v1-get_rsp_client_trust-20261111",
   "timestamp": "1794379759936",
-  "request": {
-    "pageNo": 1,
-    "pageSize": 2
-  }
+  "request": [{
+
+  }]
 }
 ```
 
@@ -3071,7 +3068,7 @@ response
   "code": "0",
   "error": null,
   "success": true,
-  "data": {
+  "data": [{
     "totalCount": 633,
     "page": [
       {
@@ -3087,13 +3084,13 @@ response
         "currency": "MYR"
       }
     ]
-  }
+  }]
 }
 ```
 
 
 
-#### 7.6 API-insert_rsp_order  
+#### 7.6 API-insert_rsp_order   <a id="insert-rsp-order"></a>
 
 dev
 
@@ -3109,7 +3106,7 @@ request
   "version": "1.0",
   "requestId": "op-v1-488675-20261111",
   "timestamp": "1794379759936",
-  "request": {
+  "request": [{
     "rsp_no": "RP210912174005887579",
     "TrnOrder": [
       {
@@ -3306,7 +3303,7 @@ request
       "rsp_status": "A",
       "OP_ip": "169.254.1.2"
     }
-  }
+  }]
 }
 ```
 
@@ -3317,7 +3314,7 @@ response
   "code": "0",
   "error": null,
   "success": true,
-  "data": {
+  "data": [{
     "rspNo": "RP210912174005887579",
     "orders": [
       {
@@ -3329,13 +3326,13 @@ response
         "success": true
       }
     ]
-  }
+  }]
 }
 ```
 
 
 
-#### 7.6 API-insert_rsp_order  (reject )
+#### 7.6 API-insert_rsp_order  (reject ) <a id="insert-rsp-order-reject"></a>
 
 dev
 
@@ -3351,7 +3348,7 @@ request
   "version": "1.0",
   "requestId": "op-v1-488686-20261111",
   "timestamp": "1794379759936",
-  "request": {
+  "request": [{
     "rsp_no": "RP240329170344126473",
     "TrnRSP": {
       "rsp_no": "RP240329170344126473",
@@ -3375,7 +3372,7 @@ request
       "rsp_amount": 1000,
       "OP_ip": "169.254.1.2"
     }
-  }
+  }]
 }
 ```
 
@@ -3386,14 +3383,14 @@ response
   "code": "0",
   "error": null,
   "success": true,
-  "data": {
+  "data": [{
     "rspNo": "RP240329170344126473",
     "orders": []
-  }
+  }]
 }
 ```
 
-#### 7.7 API-process_fund_info_api
+#### 7.7 API-process_fund_info_api <a id="process-fund-info-api"></a>
 
 dev 
 
@@ -3409,7 +3406,7 @@ request
   "version": "1.0",
   "requestId": "op-v1-506736-20261111",
   "timestamp": "1794379759936",
-  "request": {
+  "request": [{
     "fund_id": "F00001PX1C",
     "fundInfo": {
       "action": "UPD",
@@ -3444,7 +3441,7 @@ request
     "fundHoliday": null,
     "fundInvestment": null,
     "fundPrice": null
-  }
+  }]
 }
 ```
 
@@ -3455,15 +3452,15 @@ response
   "code": "0",
   "error": null,
   "success": true,
-  "data": {
+  "data": [{
     "fund_id": "F00001PX1C"
-  }
+  }]
 }
 ```
 
 
 
-#### 7.8 API-process_fund_price_api
+#### 7.8 API-process_fund_price_api <a id="process-fund-price-api"></a>
 
 dev 
 
@@ -3479,12 +3476,12 @@ request
   "version": "1.0",
   "requestId": "op-v1-507405-20261111",
   "timestamp": "1794379759936",
-  "request": {
+  "request": [{
     "fund_id": "FN00003074",
     "fund_price": 0.5682,
     "dealing_date": "2026-04-09T00:00:00",
     "OP_ip": "169.254.1.2"
-  }
+  }]
 }
 ```
 
@@ -3495,10 +3492,10 @@ response
   "code": "0",
   "error": null,
   "success": true,
-  "data": {
+  "data": [{
     "fund_id": "FN00003074",
     "dealing_date": "2026-04-09"
-  }
+  }]
 }
 ```
 
@@ -3506,7 +3503,7 @@ response
 
 
 
-#### 7.9 API-get_pymt_gateway_record 
+#### 7.9 API-get_pymt_gateway_record  <a id="get-pymt-gateway-record"></a>
 
 
 
@@ -3524,7 +3521,7 @@ request
   "version": "1.0",
   "requestId": "op-v1-get_pymt_gateway_record-20261111",
   "timestamp": "1794379759936",
-  "request": {}
+  "request": [{}]
 }
 ```
 
@@ -3535,7 +3532,7 @@ response
   "code": "0",
   "error": null,
   "success": true,
-  "data": {
+  "data": [{
     "ADmessage": [
       {
         "payment_no": "PY210502185738324382",
@@ -3554,11 +3551,11 @@ response
         "beneficial_bank_code": "MFBBMYKL"
       }
     ]
-  }
+  }]
 }
 ```
 
-#### 7.10 API-currency_conversion
+#### 7.10 API-currency_conversion <a id="currency-conversion"></a>
 
 dev
 
@@ -3679,7 +3676,7 @@ response
 }
 ```
 
-#### 7.11  API-auto_withdrawal 
+#### 7.11  API-auto_withdrawal  <a id="auto-withdrawal"></a>
 
 dev
 
@@ -3695,7 +3692,7 @@ request
   "version": "1.0",
   "requestId": "doc-op-auto-withdrawal-synthetic-01",
   "timestamp": "1793592000000",
-  "request": {
+  "request": [{
     "OP_PK_ID": "DEV*260100115",
     "UW_order_no": "OD260106195406004502",
     "client_code": "L00922WWN",
@@ -3716,7 +3713,7 @@ request
     "ref_no": "",
     "dividend_date": null,
     "ip_address": "169.254.1.2"
-}
+}]
 }
 ```
 
