@@ -1,0 +1,47 @@
+{
+    "accountCode": "L02263WWN",
+    "tradeDate": "2026-04-08 14:36:35.583",
+    "trnCode": "UP",
+    "stockCode": "F00001E5MS",
+    "amount": 18919.67,
+    "unit": 0,
+    "salesChargeRate": 0,
+    "salesChargeAmount": 0,
+    "otherFee": 0,
+    "orderNo": "OD260408143635583717",
+    "orderCurr": "MYR",
+    "orderExRate": 1,
+    "amountSC": 18919.67,
+    "mode": "ONLINE",
+    "Remark": "",
+    "taxAmount": 0
+}
+RESPONSE FROM OP: [OD260408143635583717|UTF*260400947]
+
+{"UW_order_no":"OD260408143635583717","client_code":"L02263WWN","workflow_code":"WF00000005","ip_address":"169.254.1.2"}
+
+{
+    "OP_PK_ID": "UTF*260400947",
+    "UW_order_no": "OD260408143635583717",
+    "client_code": "L02263WWN",
+    "unit": 18281.64,
+    "nav": 1.0349,
+    "branch": "004",
+    "gross_amount": -18919.67,
+    "net_amount": -18919.67,
+    "m_gross_amount": -18919.67,
+    "m_net_amount": -18919.67,
+    "sale_charge_amount": 0,
+    "sale_charge_rate": 0,
+    "currency": "MYR",
+    "currency_rate": 1,
+    "fund_id": "F00001E5MS",
+    "fund_amount": -18919.67,
+    "fund_m_amount": -18919.67,
+    "type": null,
+    "status": 1,
+    "ip_address": "169.254.1.2"
+}
+
+
+{"UW_order_no":"OD260408143635583717","client_code":"L02263WWN","workflow_code":"WF00000010","ip_address":"169.254.1.2"}

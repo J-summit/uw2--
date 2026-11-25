@@ -1,0 +1,25 @@
+{
+    "accountCode": "C02261WE",
+    "tradeDate": "2026-04-08 14:38:38.260",
+    "trnCode": "US",
+    "stockCode": "F0000022FU",
+    "amount": 0,
+    "unit": "229526.76",
+    "salesChargeRate": 0,
+    "salesChargeAmount": "0",
+    "otherFee": "0",
+    "orderNo": "OD260408143838258393",
+    "OrderCurr": 0,
+    "OrderExRate": 1,
+    "AmountSC": 0,
+    "mode": "OFFLINE",
+    "remark": "",
+    "taxAmount": "0"
+}
+RESPONES FROM OP: OD260408143838258393|UTF*260400941
+
+{"UW_order_no":"OD260408143838258393","client_code":"C02261WE","workflow_code":"WF00000005","ip_address":"169.254.1.2"}
+
+{"OP_PK_ID":"UTF*260400941","UW_order_no":"OD260408143838258393","client_code":"C02261WE","branch":"004","unit":229526.76,"nav":1.1568,"net_amount":265516.56,"gross_amount":265516.56,"m_net_amount":265516.56,"m_gross_amount":265516.56,"sale_charge_amount":0,"sale_charge_rate":0,"currency":"MYR","currency_rate":1,"fund_id":"F0000022FU","fund_amount":0,"fund_m_amount":0,"status":1,"ip_address":"169.254.1.2"}
+
+{"UW_order_no":"OD260408143838258393","client_code":"C02261WE","workflow_code":"WF00000010","ip_address":"169.254.1.2"}

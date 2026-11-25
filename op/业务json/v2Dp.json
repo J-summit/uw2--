@@ -1,0 +1,16 @@
+// COMPLETED op return
+{
+  "orderType": "DP",
+  "opPkId": "CSH*260800043",
+  "uwOrderNo": "OD260909150801935005",
+  "clientCode": "C00375WW",
+  "branch": "S51",
+  "netAmount": 9893.15,
+  "grossAmount": 10000,
+  "mNetAmount": 9893.15,
+  "mGrossAmount": 10000,
+  "currency": "MYR",
+  "currencyRate": "1",
+  "status": 1,
+  "ipAddress": "10.144.36.84"
+}

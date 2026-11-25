@@ -1,0 +1,26 @@
+{
+  "accountCode": "C02980WW",
+  "depositDate": "2026-09-14 21:28:08.267",
+  "depositMethod": "105",
+  "bankAccount": "27",
+  "currency": "MYR",
+  "amount": 5000,
+  "salesChargeRate": "1.20",
+  "salesChargeAmount": 59.23,
+  "otherFee": "0",
+  "orderNo": "OD260914212808264889",
+  "taxAmount": "4.74"
+}
+RESPONES FROM OP: OD260914212808264889|CSH*260900392
+{
+"trnID": "CSH*260900392",
+"supDoc": ["\\\\10.10.20.100\\storage\\osd\\1789392-MNqUAgK26lQH5zbP-27101910.jpeg"]
+}
+RESPONES FROM OP:
+
+
+
+{"data":"Data Passed: [{\"OP_PK_ID\":\"CSH*260900392\",\"UW_order_no\":\"OD260914212808264889\",\"client_code\":\"C02980WW\",\"branch\":\"S51\",\"net_amount\":4936.03,\"gross_amount\":5000,\"m_net_amount\":4936.03,\"m_gross_amount\":5000,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"}]"}
+
+
+{"OP_PK_ID":"CSH*260900392","UW_order_no":"OD260914212808264889","client_code":"C02980WW","branch":"S51","net_amount":4936.03,"gross_amount":5000,"m_net_amount":4936.03,"m_gross_amount":5000,"currency":"MYR","currency_rate":"1","status":1,"ip_address":"169.254.1.2"}

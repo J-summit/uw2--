@@ -41,97 +41,302 @@ This is a demo version. Fields, error codes, and special business rules still ne
 
 ### 1.1 Communication Flow by `orderType`
 
-The following diagrams show only the major communication points and key status transitions between UWealth and OP. Use the request examples under each logical API as the source of truth for specific fields.
+OP initiates every request shown here. The envelope field `type` selects the command. On a pending-order query, `request.orderTypes` selects the order families. On a transaction push, each item's `type` identifies the transaction to post. The diagrams use `WF04` as shorthand for `WF00000004` and the same convention for other workflow codes. Request and response examples are in the [v2 OP API reference](v2-uw2-op-API.md).
 
-#### B - Buy
+#### Workflow status reference
+
+| Diagram code | API `workflowCode` | Workflow stage | 业务含义 |
+| --- | --- | --- | --- |
+| WF01 | `WF00000001` | Pending supervisor approval | 等待主管审批。 |
+| WF02 | `WF00000002` | Pending client approval | 等待客户确认交易。 |
+| WF03 | `WF00000003` | Pending client payment | 等待客户付款。入金单在此状态可由 OP 首次签收并确认到账。 |
+| WF04 | `WF00000004` | Pending processing | 等待 OP 处理。申购、赎回单等待送交基金公司，出金单等待付款。 |
+| WF05 | `WF00000005` | Pending pricing confirmation | 申购或赎回已送交基金公司，等待 OP 回传成交净值、份额和金额。 |
+| WF06 | `WF00000006` | Pending switch-out processing | 基金转换等待 OP 处理转出。OP 在此状态拉取转换主单。 |
+| WF07 | `WF00000007` | Pending switch-out confirmation | 转出子单等待 OP 确认卖出份额。 |
+| WF08 | `WF00000008` | Pending switch-in processing | 转入子单等待 OP 处理买入。 |
+| WF09 | `WF00000009` | Pending switch-in confirmation | 转入子单等待 OP 确认买入金额。 |
+| WF10 | `WF00000010` | Complete transaction | 交易完成。基金转换逐笔结算，全部子单完成后主单才完成。 |
+| WF11 | `WF00000011` | Supervisor reject | 主管拒绝审批，交易结束。 |
+| WF12 | `WF00000012` | Client reject | 客户拒绝确认，交易结束。 |
+| WF13 | `WF00000013` | Reverse transaction | 交易冲销。 |
+| WF14 | `WF00000014` | Void transaction | 交易作废。 |
+| WF15 | `WF00000015` | Administrator reject | 后台拒绝交易。在图示流程中，OP 回传拒绝结果后，订单以此状态结束。 |
+| WF16 | `WF00000016` | Pending settlement | 申购或赎回的成交结果已确认，等待 OP 结算。 |
+| WF17 | `WF00000017` | Pending switch-out execution | 转出子单的卖出份额已确认，等待结算。 |
+| WF18 | `WF00000018` | Pending switch-in execution | 转入子单的买入金额已确认，等待结算。 |
+| WF19 | `WF00000019` | Partially paid | 已支付部分款项，仍有余额待付。 |
+| WF20 | `WF00000020` | Advisor cancellation | 顾问已取消交易。 |
+| WF21 | `WF00000021` | Pending payment gateway processing | 等待 FPX 支付网关处理付款。 |
+| WF22 | `WF00000022` | Pending processing | 通用待处理状态。v2 枚举未指定具体处理环节。 |
+| WF23 | `WF00000023` | Pending supporting document upload | 等待客户上传凭证，例如付款收据。 |
+| WF24 | `WF00000024` | Pending FPX payment | 等待客户通过 FPX 付款。电子扣款授权流程中，确认付款后银行明细进入 WF10。 |
+| WF25 | `WF00000025` | Pending termination | 等待办理终止。 |
+| WF26 | `WF00000026` | Terminated | 终止处理已完成。 |
+| WF27 | `WF00000027` | Pending deposit completion | 在入金并申购流程中，申购单等待关联入金单完成。 |
+| WF28 | — | Undefined in v2 | 第 7 节的转换示例提及 WF28，当前 v2 工作流枚举未定义该状态。 |
+| WF29 | `WF00000029` | Pending sell completion | 在赎回并出金流程中，出金单等待关联赎回单完成。 |
+
+#### UWealth integration overview
+
+```mermaid
+flowchart TD
+    OP["OP system"] -->|"POST /openapi/fund/op/commands"| GW["UWealth gateway"]
+    GW -->|"POST /op/commands"| UW["Fund service routes by command type"]
+    UW --> P["Pull and process UWealth orders"]
+    UW --> T["Post OP transactions"]
+    UW --> R["Query plans and report RSP results"]
+    UW --> M["Synchronize client and fund data"]
+    P --> F["B / S / SW<br/>Fund booking and settlement"]
+    P --> C["DP / WD<br/>Cash receipt and completion"]
+    T --> H["Notes, interest, dividends,<br/>transfers and unit splits"]
+    T --> X["Currency conversion<br/>and automatic withdrawal"]
+```
+
+`ORDER_PENDING_QUERY` returns eligible orders awaiting OP receipt. For B, S, DP and WD, the first successful `ORDER_ENTRY_CONFIRM` records `opOrderNo` and `opReceivedAt`. The order keeps its current workflow and drops out of subsequent pending queries.
+
+#### B - Buy (normal, PRS and EPF)
 
 <a name="change-buy"></a>
-
-
 
 ```mermaid
 sequenceDiagram
     participant UW as UWealth
     participant OP as OP
-
-    UW->>UW: After client confirmation, enter WF00000004 Pending Processing
-    OP->>UW: ORDER_PENDING_QUERY pulls B buy orders
-    UW-->>OP: Return WF00000004 orders
-    OP->>OP: Internal entry / verification
-    OP->>UW: ORDER_ENTRY_CONFIRM writes back opNo opReceivedAt
-    UW->>UW: Keep workflowCode and all other fields unchanged
+    OP->>UW: ORDER_PENDING_QUERY for B
+    UW-->>OP: Buy order at WF04
+    OP->>UW: ORDER_ENTRY_CONFIRM
     OP->>UW: BOOKING_TO_FUND_HOUSE
-    UW->>UW: Status -> WF00000005 Pending Confirmation
-    OP->>OP: OP generates NAV / unit / executed amount and other processing results
-    OP->>UW: ORDER_NAV_CONFIRM writes back NAV / unit / executed amount
-    UW->>UW: Write transaction details, status -> WF00000016 Pending Execution
-    OP->>OP: Execute settlement
-    OP->>UW: COMPLETED writes back completion result
-    UW->>UW: Status -> WF00000010 Complete Transaction
+    UW->>UW: Advance from WF04 to WF05
+    alt Booking accepted
+        OP->>UW: BOOKING_CONFIRMATION with units, NAV and amounts
+        alt Normal buy
+            UW->>UW: Record execution and credit fund units
+        else PRS buy
+            UW->>UW: Apply each reported sub-account execution to the same order
+        else EPF buy
+            UW->>UW: Credit fund units using EPF funding
+        end
+        UW->>UW: Master order at WF16
+        OP->>UW: SETTLEMENT
+        UW-->>OP: Buy completed at WF10
+    else Booking rejected at WF05
+        OP->>UW: BOOKING_CONFIRMATION with status 0
+        UW-->>OP: Buy rejected at WF15
+    end
 ```
 
+The PRS example reports WP7/A and WP3/B under one `uwOrderNo`, each with its own OP execution ID, units and amounts. The first successful settlement completes the master order. UWealth accepts a subsequent PRS success notification without posting a second time. EPF uses the same command sequence and bypasses settlement of reserved trust cash. Before fund-house booking, OP can also reject a buy at WF04 with `ORDER_REJECT`.
+
 #### S - Sell
+
 <a name="change-sell"></a>
 
 ```mermaid
 sequenceDiagram
     participant UW as UWealth
     participant OP as OP
-
-    UW->>UW: After client confirmation, enter WF00000004 Pending Processing
-    OP->>UW: ORDER_PENDING_QUERY pulls S sell orders
-    UW-->>OP: Return WF00000004 orders
-    OP->>OP: Internal entry / verification
-    OP->>UW: ORDER_ENTRY_CONFIRM writes back opReceivedAt
-    UW->>UW: Keep workflowCode and all other fields unchanged
-    OP->>UW: BOOKING_TO_FUND_HOUSE
-    UW->>UW: Status -> WF00000005 Pending Confirmation
-    OP->>OP: OP generates sold units / NAV / redemption amount and other processing results
-    OP->>UW: ORDER_UNIT_CONFIRM writes back sold units / NAV / redemption amount
-    UW->>UW: Write transaction details, status -> WF00000016 Pending Execution
-    OP->>OP: Execute settlement
-    OP->>UW: COMPLETED writes back completion result
-    UW->>UW: Status -> WF00000010 Complete Transaction
-
+    OP->>UW: ORDER_PENDING_QUERY for S
+    UW-->>OP: Sell order at WF04
+    OP->>UW: ORDER_ENTRY_CONFIRM
+    alt Rejected before booking
+        OP->>UW: ORDER_REJECT
+        UW-->>OP: Rejected at WF15
+    else Sent to fund house
+        OP->>UW: BOOKING_TO_FUND_HOUSE
+        UW->>UW: Advance from WF04 to WF05
+        alt Redemption confirmed
+            OP->>UW: ORDER_UNIT_CONFIRM with sold units, NAV and proceeds
+            UW->>UW: Record execution at WF16
+            OP->>UW: SETTLEMENT
+            UW-->>OP: Sell completed at WF10
+        else Redemption rejected
+            OP->>UW: ORDER_UNIT_CONFIRM with status 0
+            UW-->>OP: Rejected at WF15
+        end
+    end
 ```
 
+The sell booking example in the v2 reference repeats the entry receipt. The command that advances a sell to WF05 is `BOOKING_TO_FUND_HOUSE`.
+
 #### WD - Withdrawal
+
 <a name="change-wd"></a>
 
 ```mermaid
-
 sequenceDiagram
     participant UW as UWealth
     participant OP as OP
-
-    UW->>UW: After client confirmation, enter WF00000004 Pending Processing
-    OP->>UW: ORDER_PENDING_QUERY pulls WD withdrawal orders
-    UW-->>OP: Return WF00000004 orders
-    OP->>OP: Internal entry / verify withdrawal records
-    OP->>UW: ORDER_ENTRY_CONFIRM writes back opReceivedAt
-    UW->>UW: Keep workflowCode and all other fields unchanged
-    OP->>OP: Execute withdrawal
-    OP->>UW: COMPLETED writes back completion result
-    UW->>UW: Status -> WF00000010 Complete Transaction
-
+    OP->>UW: ORDER_PENDING_QUERY for WD
+    UW-->>OP: Withdrawal at WF04 with payment destination
+    OP->>UW: ORDER_ENTRY_CONFIRM
+    alt Withdrawal paid
+        OP->>UW: COMPLETED
+        UW->>UW: Settle reserved funds and complete at WF10
+    else Withdrawal rejected
+        OP->>UW: ORDER_REJECT
+        UW->>UW: Release reserved funds and reject at WF15
+    end
 ```
 
-#### DP - Deposit
+#### DP - Deposit (cheque or online banking)
+
 <a name="change-dp"></a>
 
 ```mermaid
 sequenceDiagram
     participant UW as UWealth
     participant OP as OP
+    OP->>UW: ORDER_PENDING_QUERY for DP
+    UW-->>OP: Deposits at WF03 or WF04
+    alt Deposit at WF03
+        OP->>UW: ORDER_ENTRY_CONFIRM
+        alt Payment verified
+            OP->>UW: COMPLETED
+            UW->>UW: Credit trust cash and complete at WF10
+        else Payment rejected
+            OP->>UW: ORDER_REJECT
+            UW->>UW: Reject at WF15
+        end
+    else Deposit at WF04 as in the v2 pull example
+        Note over OP,UW: First entry confirmation and normal completion both require WF03
+    end
+```
 
-    UW->>UW: Deposit order defaults to WF00000003
-    OP->>UW: ORDER_PENDING_QUERY pulls DP deposit orders
-    UW-->>OP: Return WF00000003 orders
-    OP->>OP: Internal entry / verify deposit records
-    OP->>UW: ORDER_ENTRY_CONFIRM writes back opOrderNo and opReceivedAt
-    UW->>UW: Keep workflowCode unchanged;
-    OP->>UW: COMPLETED writes back completion result
-    UW->>UW: Status -> WF00000010 Complete Transaction
+#### SW - Switch between funds
+
+A switch has one master order and one or more sell (SS) and buy (SB) legs. Entry confirmation maps each `switchOrderNo` to its `opSwitchOrderNo`. Subsequent confirmations identify both the group and the individual leg.
+
+```mermaid
+sequenceDiagram
+    participant UW as UWealth
+    participant OP as OP
+    OP->>UW: ORDER_PENDING_QUERY for SW
+    UW-->>OP: Master at WF06 with switch legs
+    OP->>UW: ORDER_ENTRY_CONFIRM with master and leg OP numbers
+    UW-->>OP: SS at WF06 and SB at WF08
+    OP->>UW: UPDATE_WORKFLOW for each leg
+    UW->>UW: SS advances to WF07 and SB to WF09
+    OP->>UW: SW_ORDER_UNIT_CONFIRM for SS
+    UW->>UW: Apply sell-leg execution at WF17
+    OP->>UW: SW_AMOUNT_CONFIRM for SB
+    UW->>UW: Apply buy-leg execution at WF18
+    loop Each sell leg
+        OP->>UW: SETTLEMENT for SS
+        UW-->>OP: Sell leg at WF10
+    end
+    loop Each buy leg after all sell legs have settled
+        OP->>UW: SETTLEMENT for SB
+        UW-->>OP: Buy leg at WF10
+    end
+    UW->>UW: Complete master at WF10 once every leg is at WF10
+```
+
+WF07, WF09, WF17 and WF18 in this sequence are leg states. For settlement, `uwOrderGrpNo` identifies the master and `uwOrderNo` identifies the leg.
+
+#### OP-originated notes, transfers, distributions and interest
+
+OP sends `UPDATE_ORDER_FROM_OP` directly. UWealth resolves the account and, for fund transactions, the fund. The response identifies the resulting order and the cash or holding effect for each item.
+
+```mermaid
+sequenceDiagram
+    participant UW as UWealth
+    participant OP as OP
+    OP->>UW: UPDATE_ORDER_FROM_OP with transaction items
+    alt Previously posted event
+        UW-->>OP: DUPLICATE with no second posting
+    else New event
+        alt Cash transaction
+            UW->>UW: Credit CN, DVP or IN, or debit DN
+        else Fund holding transaction
+            UW->>UW: Add units for TI or DVR, remove units for TO, adjust units for US
+        else Wrap fee invoice
+            UW->>UW: Match WFDN by account and invoice reference
+        end
+        UW-->>OP: Per-item status, workflow and posting details
+    end
+```
+
+| Item `type` | UWealth `orderType` | Business outcome |
+| --- | --- | --- |
+| CN / DN | CN / DN | Credit note adds trust cash. Debit note debits the trust. The v2 examples post at WF10. A DN with no matching trust returns `SKIPPED_MISSING_TRUST`. |
+| TI / TO | TI / TO | Transfer units and their associated cost into or out of the holding. Both v2 examples post at WF10. |
+| US | US | Apply the unit split to the holding. The v2 example posts at WF10. |
+| DVR / DVP | DV | Reinvest the dividend in fund units (DVR) or credit trust cash (DVP). Both v2 examples use WF10. |
+| WFDN | DN | Create an unpaid wrap-fee invoice at WF02 in the v2 example. A later matching event can debit the existing invoice. A missing trust returns `SKIPPED_MISSING_TRUST`. |
+| IN | IN | The UWealth handler credits interest to trust cash. The OP demo sender's transaction-type list excludes IN. |
+
+The v2 reference marks DVR, DVP and WFDN examples `ignore`. The table describes the handlers present in UWealth. FS (force sell), listed in section 7, has no dedicated v2 OP example or pending-query route.
+
+#### Currency conversion and automatic withdrawal
+
+```mermaid
+sequenceDiagram
+    participant UW as UWealth
+    participant OP as OP
+    alt Currency conversion
+        OP->>UW: CURRENCY_CONVERSION with CN and DN items
+        UW->>UW: Post each currency credit or debit in request order
+        UW-->>OP: Return submitted items on success
+    else Automatic withdrawal for a non-wrap account
+        OP->>UW: AUTO_WITHDRAWAL with CN details
+        UW->>UW: Credit CN at WF10 and create a linked WD at WF04
+        UW->>UW: Reserve withdrawal funds
+        UW-->>OP: Return the CN number in UW_order_no
+        OP->>UW: ORDER_PENDING_QUERY for WD
+        UW-->>OP: Linked WD enters the withdrawal flow above
+    end
+```
+
+#### Regular savings plan (RSP)
+
+OP can query the plan, mandate, trust and payment context independently. The current `RSP_ORDER_RESULT` handler accepts a single confirmed execution. The composite success and rejection payloads illustrated under `RSP_EXECUTION_RESULT` in the v2 reference are deferred in the current command registry.
+
+```mermaid
+sequenceDiagram
+    participant UW as UWealth
+    participant OP as OP
+    opt Read context as needed
+        OP->>UW: RSP_ACTIVE_QUERY / RSP_MANDATE_QUERY
+        UW-->>OP: Active plans / mandate records
+        OP->>UW: RSP_TRUST_QUERY / RSP_PAYMENT_CONTEXT_QUERY
+        UW-->>OP: Trust records / payment context
+    end
+    opt Confirm an e-mandate payment
+        OP->>UW: EMANDATE_CONFIRMATION
+        UW-->>OP: Bank detail advances from WF24 to WF10
+    end
+    OP->>UW: RSP_ORDER_RESULT for a confirmed execution
+    UW->>UW: Validate the active plan and matching detail
+    alt Fund plan
+        UW->>UW: Create completed buy order B
+    else Cash plan
+        UW->>UW: Create completed deposit order DP
+    end
+    UW-->>OP: Plan, detail and order references with WF10
+```
+
+#### Client and fund data used by the order flows
+
+These independent commands share the OP endpoint. They can run outside an order's workflow.
+
+```mermaid
+sequenceDiagram
+    participant UW as UWealth
+    participant OP as OP
+    alt Open an account or add coverage for an existing client
+        OP->>UW: CLIENT_ONBOARDING
+        UW-->>OP: Client code
+    else Maintain client details
+        OP->>UW: CLIENT_UPDATE
+        UW-->>OP: Update result
+    else Maintain fund reference data
+        OP->>UW: FUND_INFO_UPSERT
+        UW-->>OP: Fund information result
+    else Maintain fund prices
+        OP->>UW: FUND_NAV_UPSERT
+        UW-->>OP: Fund NAV result
+    end
 ```
 
 ## 2. API Endpoint

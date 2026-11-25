@@ -1,0 +1,37 @@
+{
+	"accountCode": "T00396WP7",
+	"tradeDate": "2026-03-16 14:28:31.130",
+	"trnCode": "UP",
+	"stockCode": "F00000Q3RJ",
+	"amount": 250,
+	"unit": "0",
+	"salesChargeRate": "3.00",
+	"salesChargeAmount": "07.27",
+	"otherFee": "0",
+	"orderNo": "OD260316142831128668",
+	"OrderCurr": "MYR",
+	"OrderExRate": "1.00000",
+	"AmountSC": "250.00",
+	"mode": "OFFLINE",
+	"remark": "",
+	"taxAmount": "0.58"
+}
+RESPONES FROM OP: OD260316142831128668|UTF*260303178
+
+
+
+{"UW_order_no":"OD260316142831128668","client_code":"T00396WP7","workflow_code":"WF00000005","ip_address":"169.254.1.2"}
+{"UW_order_no":"OD260316142831128668","client_code":"T00396WP7","workflow_code":"WF00000005","ip_address":"169.254.1.2"}
+
+{"OP_PK_ID":"UTF*260303178A","UW_order_no":"OD260316142831128668","client_code":"T00396WP7","branch":"002","unit":133.99,"nav":1.265,"net_amount":-169.5,"gross_amount":-175,"m_net_amount":-169.5,"m_gross_amount":-175,"sale_charge_amount":5.5,"sale_charge_rate":0.03,"type":1,"currency":"MYR","currency_rate":1,"fund_id":"F00000Q3RJ","fund_amount":-175,"fund_m_amount":-175,"status":1,"ip_address":"169.254.1.2"}
+
+{"OP_PK_ID":"UTF*260303178B","UW_order_no":"OD260316142831128668","client_code":"T00396WP3","branch":"002","unit":57.43,"nav":1.265,"net_amount":-72.65,"gross_amount":-75,"m_net_amount":-72.65,"m_gross_amount":-75,"sale_charge_amount":2.35,"sale_charge_rate":0.03,"type":2,"currency":"MYR","currency_rate":1,"fund_id":"F00000Q3RJ","fund_amount":-75,"fund_m_amount":-75,"status":1,"ip_address":"169.254.1.2"}
+
+
+{"UW_order_no":"OD260316142831128668","client_code":"T00396WP3","workflow_code":"WF00000010","ip_address":"169.254.1.2"}
+{"UW_order_no":"OD260316142831128668","client_code":"T00396WP7","workflow_code":"WF00000010","ip_address":"169.254.1.2"}
+
+
+
+{"accountCode":"L02052WP7","tradeDate":"2026-02-13 08:45:49.023","trnCode":"UP","stockCode":"F00000PYG3","amount":300,"unit":"0","salesChargeRate":"3.00","salesChargeAmount":"08.71","otherFee":"0","orderNo":"OD260213084549021931","OrderCurr":"MYR","OrderExRate":"1.00000","AmountSC":"300.00","mode":"OFFLINE","remark":"","taxAmount":"0.70"} RESPONES FROM OP: OD260213084549021931|UTF*260202978
+{"UW_order_no":"OD260213084549021931","client_code":"L02052WP7","workflow_code":"WF00000005","ip_address":"169.254.1.2"}

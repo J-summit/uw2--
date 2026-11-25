@@ -1,0 +1,32 @@
+{
+	"accountCode": "L02228WWN",
+	"notificationDate": "2026-09-15 14:24:40.577",
+	"wdlType": "P",
+	"WithdrawCurrency": "MYR",
+	"currency": "MYR",
+	"amount": 101800,
+	"orderNo": "OD260915142440574548"
+}
+RESPONSE FROM OP: [OD260915142440574548|SEC*260900165]
+
+
+
+
+{"data":"Data Passed: [{\"OP_PK_ID\":\"SEC*260900162\",\"UW_order_no\":\"OD260915134621933924\",\"client_code\":\"E00043WWN\",\"branch\":\"003\",\"net_amount\":-5000,\"gross_amount\":-5000,\"m_net_amount\":-5000,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900148\",\"UW_order_no\":\"OD260914161438558125\",\"client_code\":\"G02016WWN\",\"branch\":\"001\",\"net_amount\":-28077.41,\"gross_amount\":-28077.41,\"m_net_amount\":-28077.41,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900150\",\"UW_order_no\":\"OD260914203657172060\",\"client_code\":\"H00120WW\",\"branch\":\"S51\",\"net_amount\":-700,\"gross_amount\":-700,\"m_net_amount\":-700,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900151\",\"UW_order_no\":\"OD260914212231632997\",\"client_code\":\"H00094WWN\",\"branch\":\"004\",\"net_amount\":-180000,\"gross_amount\":-180000,\"m_net_amount\":-180000,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900156\",\"UW_order_no\":\"OD260915102429766133\",\"client_code\":\"H02058WWN\",\"branch\":\"013\",\"net_amount\":-8585,\"gross_amount\":-8585,\"m_net_amount\":-8585,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900161\",\"UW_order_no\":\"OD260915130710476928\",\"client_code\":\"J02305WWN\",\"branch\":\"002\",\"net_amount\":-15000,\"gross_amount\":-15000,\"m_net_amount\":-15000,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900152\",\"UW_order_no\":\"OD260915092229320233\",\"client_code\":\"L00283WW\",\"branch\":\"S51\",\"net_amount\":-1692.32,\"gross_amount\":-1692.32,\"m_net_amount\":-1692.32,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900157\",\"UW_order_no\":\"OD260915103047762844\",\"client_code\":\"L02269WWN\",\"branch\":\"013\",\"net_amount\":-7578,\"gross_amount\":-7578,\"m_net_amount\":-7578,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900159\",\"UW_order_no\":\"OD260915121142187844\",\"client_code\":\"L02142WWN\",\"branch\":\"018\",\"net_amount\":-21076.82,\"gross_amount\":-21076.82,\"m_net_amount\":-21076.82,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900163\",\"UW_order_no\":\"OD260915141105636311\",\"client_code\":\"L02065WWN\",\"branch\":\"020\",\"net_amount\":-7829.11,\"gross_amount\":-7829.11,\"m_net_amount\":-7829.11,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900164\",\"UW_order_no\":\"OD260915141533763561\",\"client_code\":\"L02265WWN\",\"branch\":\"004\",\"net_amount\":-10907.9,\"gross_amount\":-10907.9,\"m_net_amount\":-10907.9,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900165\",\"UW_order_no\":\"OD260915142440574548\",\"client_code\":\"L02228WWN\",\"branch\":\"S52\",\"net_amount\":-101800,\"gross_amount\":-101800,\"m_net_amount\":-101800,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900160\",\"UW_order_no\":\"OD260915130109935157\",\"client_code\":\"N02060WWN\",\"branch\":\"S52\",\"net_amount\":-31127,\"gross_amount\":-31127,\"m_net_amount\":-31127,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900147\",\"UW_order_no\":\"OD260914141929452541\",\"client_code\":\"O02133WWN\",\"branch\":\"S52\",\"net_amount\":-7000,\"gross_amount\":-7000,\"m_net_amount\":-7000,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900153\",\"UW_order_no\":\"OD260915093910309568\",\"client_code\":\"A00114WWN\",\"branch\":\"003\",\"net_amount\":-3500,\"gross_amount\":-3500,\"m_net_amount\":-3500,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900166\",\"UW_order_no\":\"OD260915142941762881\",\"client_code\":\"U00011WW\",\"branch\":\"S51\",\"net_amount\":-236.29,\"gross_amount\":-236.29,\"m_net_amount\":-236.29,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"},{\"OP_PK_ID\":\"SEC*260900167\",\"UW_order_no\":\"OD260915143524655353\",\"client_code\":\"U00011WW\",\"branch\":\"S51\",\"net_amount\":-104.81,\"gross_amount\":-104.81,\"m_net_amount\":-104.81,\"m_gross_amount\":0,\"currency\":\"MYR\",\"currency_rate\":\"1\",\"status\":1,\"ip_address\":\"169.254.1.2\"}]"}
+
+
+
+{
+    "OP_PK_ID": "SEC*260900165",
+    "UW_order_no": "OD260915142440574548",
+    "client_code": "L02228WWN",
+    "branch": "S52",
+    "net_amount": -101800,
+    "gross_amount": -101800,
+    "m_net_amount": -101800,
+    "m_gross_amount": 0,
+    "currency": "MYR",
+    "currency_rate": "1",
+    "status": 1,
+    "ip_address": "169.254.1.2"
+}

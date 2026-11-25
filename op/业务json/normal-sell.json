@@ -1,0 +1,54 @@
+{
+	"accountCode": "M00092WWN",
+	"tradeDate": "2026-04-09 13:38:18.110",
+	"trnCode": "US",
+	"stockCode": "F00001D7W5",
+	"amount": 0,
+	"unit": 1732000,
+	"salesChargeRate": 0,
+	"salesChargeAmount": 0,
+	"otherFee": 0,
+	"orderNo": "OD260409133818108083",
+	"orderCurr": "0",
+	"orderExRate": 1,
+	"amountSC": 0,
+	"mode": "ONLINE",
+	"Remark": "",
+	"taxAmount": 0
+}
+RESPONSE FROM OP: [OD260409133818108083|UTF*260401393]
+
+
+
+{
+	"UW_order_no": "OD260409133818108083",
+	"client_code": "M00092WWN",
+	"workflow_code": "WF00000005",
+	"ip_address": "169.254.1.2"
+}
+
+{
+	"OP_PK_ID": "UTF*260401393",
+	"UW_order_no": "OD260409133818108083",
+	"client_code": "M00092WWN",
+	"unit": 1732000,
+	"nav": 0.5778,
+	"branch": "004",
+	"gross_amount": 1000749.6,
+	"net_amount": 1000749.6,
+	"m_gross_amount": 1000749.6,
+	"m_net_amount": 1000749.6,
+	"sale_charge_amount": 0,
+	"sale_charge_rate": 0,
+	"currency": "MYR",
+	"currency_rate": 1,
+	"fund_id": "F00001D7W5",
+	"fund_amount": 0,
+	"fund_m_amount": 0,
+	"type": "S",
+	"status": 1,
+	"ip_address": "169.254.1.2"
+}
+
+
+{"UW_order_no":"OD260409133818108083","client_code":"M00092WWN","workflow_code":"WF00000010","ip_address":"169.254.1.2"}

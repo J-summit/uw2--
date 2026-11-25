@@ -8,6 +8,9 @@
 | 2026-10-08 | majie      | add PRS/EPF Buy demo json | V2.0 |
 | 2026-10-21 | majie | 1. [update switch OP pull](#switch-op-pull)   workflowCode wf04->wf06 <br />2.[update switch 5.3 UPDATE_WORKFLOW](#switch-update-workflow) add SW wf09<br />3.[update withdrawal 4.1](#withdrawal-4-1) ，New return field added eg： { "bankAccountNo": "8007482524", "bankCode": "CIBBMYKL",} | V2.0 |
 | 2026-11-10 | majie | 1. [CLIENT_ONBOARDING - New account opening](#client-onboarding-new)<br />2. [CLIENT_ONBOARDING - Existing client coverage](#client-onboarding-existing)<br />3. [API-update_client_api](#update-client-api)<br />4. [API-get_rsp_client_trust (RSP_ACTIVE_QUERY)](#rsp-active-query)<br />5. [API-get_emandate_record](#get-emandate-record)<br />6. [API-get_rsp_client_trust (RSP_TRUST_QUERY)](#rsp-trust-query)<br />7. [API-insert_rsp_order](#insert-rsp-order)<br />8. [API-insert_rsp_order (reject)](#insert-rsp-order-reject)<br />9. [API-process_fund_info_api](#process-fund-info-api)<br />10. [API-process_fund_price_api](#process-fund-price-api)<br />11. [API-get_pymt_gateway_record](#get-pymt-gateway-record)<br />12. [API-currency_conversion](#currency-conversion)<br />13. [API-auto_withdrawal](#auto-withdrawal) | V2.0 |
+| 2026-11-25 | majie | [API-update_client_api](#update-client-api)<br />1. add field drb <br />2.MstClient MstClient2 MstClntPrd2 MstClntFBank this json ignore directly, if null | V2.0 |
+
+
 
 
 
@@ -2823,7 +2826,7 @@ request
   "timestamp": "1794379759936",
   "request": [{
     "client": "A00001",
-    "MstClient": {
+    "MstClient": {  //ignore
       "code": "A00001",
       "client_name": "ANG CHIEN MEI",
       "new_ic": "840310-14-5232",
@@ -2845,12 +2848,12 @@ request
       "risk_profile": "2",
       "OP_ip": "10.10.30.212"
     },
-    "MstClient2": {
+    "MstClient2": {  //ignore
       "Code": "A00001",
       "RiskStatus": "LOW",
       "OP_ip": "10.10.30.212"
     },
-    "MstClntPrd2": [
+    "MstClntPrd2": [  //ignore
       {
         "code": "A00001",
         "acct_no": "WW",
@@ -2866,7 +2869,7 @@ request
         "OP_ip": "10.10.30.212"
       }
     ],
-    "MstClntFBank": [
+    "MstClntFBank": [  //ignore
       {
         "client": "A00001WW",
         "client_name": "Principal Asset Management Berhad - Client Trust Account",
@@ -2888,7 +2891,8 @@ request
     ],
     "TempObj": {
       "si": 0,
-      "OP_ip": "10.10.30.212"
+      "OP_ip": "10.10.30.212",
+       "drb": 0
     }
   }]
 }

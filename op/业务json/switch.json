@@ -1,0 +1,67 @@
+# 1. call op
+{
+	"accountCode": "J00495WWN",
+	"tradeDate": "2026-04-08 15:09:35.470",
+	"SwitchType": "1",
+	"SellDetail": "F00001EBSP,11567.48,SO260408150935472446",
+	"BuyDetail": "F0000158RM,100.00,SO260408150935471357",
+	"OrderGrpNo": "OD260408150935471327",
+	"mode": "ONLINE"
+}
+
+RESPONES FROM OP: [
+  {
+    "OriginalID": "OD260408150935471327",
+    "OP_Id": "UTG*260400121"
+  },
+  {
+    "OriginalID": "SO260408150935472446",
+    "OP_Id": "UTF*260401015"
+  },
+  {
+    "OriginalID": "SO260408150935471357",
+    "OP_Id": "UTF*260401016"
+  }
+]
+
+## 2.
+{"UW_order_no":"OD260408150935471327|SO260408150935472446","client_code":"J00495WWN","workflow_code":"WF00000007","ip_address":"169.254.1.2"}
+{"UW_order_no":"OD260408150935471327|SO260408150935471357","client_code":"J00495WWN","workflow_code":"WF00000009","ip_address":"169.254.1.2"}
+
+## 3. switch sell
+{
+	"OP_PK_ID": "UTF*260401015",
+	"UW_group_order_no": "OD260408150935471327",
+	"client_code": "J00495WWN",
+	"branch": "019",
+	"switch_in_fund_id": "",
+	"switch_out_fund_id": "F00001EBSP",
+	"unit": -11567.48,
+	"amount": 13220.47,
+	"m_net_amount": 13220.47,
+	"nav": 1.1429,
+	"UW_order_no": "SO260408150935472446",
+	"type": 1,
+	"status": 1,
+	"ip_address": "169.254.1.2"
+}
+{"UW_order_no":"OD260408150935471327|SO260408150935472446","client_code":"J00495WWN","workflow_code":"WF00000010","ip_address":"169.254.1.2"}
+
+## 4.switch buy
+{
+	"OP_PK_ID": "UTF*260401016",
+	"UW_group_order_no": "OD260408150935471327",
+	"client_code": "J00495WWN",
+	"branch": "019",
+	"switch_in_fund_id": "F0000158RM",
+	"switch_out_fund_id": "",
+	"unit": 10578.07,
+	"amount": -13220.47,
+	"m_net_amount": -13220.47,
+	"nav": 1.2498,
+	"UW_order_no": "SO260408150935471357",
+	"type": 1,
+	"status": 1,
+	"ip_address": "169.254.1.2"
+}
+{"UW_order_no":"OD260408150935471327|SO260408150935471357","client_code":"J00495WWN","workflow_code":"WF00000010","ip_address":"169.254.1.2"}
