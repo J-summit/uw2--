@@ -9,6 +9,7 @@
 | 2026-10-21 | majie | 1. [update switch OP pull](#switch-op-pull)   workflowCode wf04->wf06 <br />2.[update switch 5.3 UPDATE_WORKFLOW](#switch-update-workflow) add SW wf09<br />3.[update withdrawal 4.1](#withdrawal-4-1) ，New return field added eg： { "bankAccountNo": "8007482524", "bankCode": "CIBBMYKL",} | V2.0 |
 | 2026-11-10 | majie | 1. [CLIENT_ONBOARDING - New account opening](#client-onboarding-new)<br />2. [CLIENT_ONBOARDING - Existing client coverage](#client-onboarding-existing)<br />3. [API-update_client_api](#update-client-api)<br />4. [API-get_rsp_client_trust (RSP_ACTIVE_QUERY)](#rsp-active-query)<br />5. [API-get_emandate_record](#get-emandate-record)<br />6. [API-get_rsp_client_trust (RSP_TRUST_QUERY)](#rsp-trust-query)<br />7. [API-insert_rsp_order](#insert-rsp-order)<br />8. [API-insert_rsp_order (reject)](#insert-rsp-order-reject)<br />9. [API-process_fund_info_api](#process-fund-info-api)<br />10. [API-process_fund_price_api](#process-fund-price-api)<br />11. [API-get_pymt_gateway_record](#get-pymt-gateway-record)<br />12. [API-currency_conversion](#currency-conversion)<br />13. [API-auto_withdrawal](#auto-withdrawal) | V2.0 |
 | 2026-11-25 | majie | [API-update_client_api](#update-client-api)<br />1. add field drb <br />2.MstClient MstClient2 MstClntPrd2 MstClntFBank this json ignore directly, if null | V2.0 |
+| 2026-11-27 | majie | Proposed CR: add the optional `estCompletionDate` to Buy/Sell booking and Switch workflow callbacks.<br />1. [Buy (Normal) booking](#buy-normal-booking)<br />2. [Buy (PRS) booking](#buy-prs-booking)<br />3. [Buy (EPF) booking](#buy-epf-booking)<br />4. [Sell booking](#sell-booking)<br />5. [Switch workflow](#switch-update-workflow-request) | V2.0 |
 
 
 
@@ -129,7 +130,7 @@ response
 }
 ```
 
-#### 3. BOOKING_TO_FUND_HOUSE
+#### 3. BOOKING_TO_FUND_HOUSE <a id="buy-normal-booking"></a>
 
 update workflow  WF05
 
@@ -149,6 +150,7 @@ request
       "uwOrderNo": "OD260807155307985004",
       "orderType": "B",
       "opOrderNo": "OP260807155307985004",
+      "estCompletionDate": "2026-08-12",
       "operator": "OP001"
     }
   ]
@@ -440,7 +442,7 @@ response
 }
 ```
 
-#### 3. BOOKING_TO_FUND_HOUSE
+#### 3. BOOKING_TO_FUND_HOUSE <a id="buy-prs-booking"></a>
 
 update workflow WF05
 
@@ -461,6 +463,7 @@ request
       "uwOrderNo": "OD261008193505699004",
       "orderType": "B",
       "opOrderNo": "OP261008193505699004",
+      "estCompletionDate": "2026-10-13",
       "operator": "OP001",
       "client_code": "C00375WP7",
       "workflow_code": "WF00000005",
@@ -808,7 +811,7 @@ response
 }
 ```
 
-#### 3. BOOKING_TO_FUND_HOUSE
+#### 3. BOOKING_TO_FUND_HOUSE <a id="buy-epf-booking"></a>
 
 update workflow WF05
 
@@ -829,6 +832,7 @@ request
       "uwOrderNo": "OD261008175926560002",
       "orderType": "B",
       "opOrderNo": "OP261008175926560002",
+      "estCompletionDate": "2026-10-13",
       "operator": "OP001",
       "client_code": "C00375WE",
       "workflow_code": "WF00000005",
@@ -1275,7 +1279,7 @@ response
 }
 ```
 
-#### 3.BOOKING_TO_FUND_HOUSE
+#### 3.BOOKING_TO_FUND_HOUSE <a id="sell-booking"></a>
 
 update workflow  WF05
 
@@ -1287,7 +1291,7 @@ request
 
 ```json
 {
-  "type": "ORDER_ENTRY_CONFIRM",
+  "type": "BOOKING_TO_FUND_HOUSE",
   "version": "1.0",
   "requestId": "90b9f853-6cbb-4940-939a-98fab7ca4658",
   "timestamp": 1786094930097,
@@ -1296,6 +1300,7 @@ request
       "uwOrderNo": "OD260721015459682002",
       "orderType": "S",
       "opOrderNo": "OP260721015459682002",
+      "estCompletionDate": "2026-08-12",
       "operator": "OP001"
     }
   ]
@@ -1313,7 +1318,7 @@ response
     {
       "uwOrderNo": "OD260721015459682002",
       "opOrderNo": "OP260721015459682002",
-      "workflowCode": "WF00000004",
+      "workflowCode": "WF00000005",
       "success": true,
       "code": null,
       "error": null
@@ -1794,7 +1799,7 @@ response
 ```
 
 
-#### 3.SW UPDATE_WORKFLOW
+#### 3.SW UPDATE_WORKFLOW <a id="switch-update-workflow-request"></a>
 
 dev
 
@@ -1815,6 +1820,7 @@ request
       "workflowCode": "WF00000007",
       "uwOrderNo": "SO260803103631185005",
       "orderType": "SW",
+      "estCompletionDate": "2026-08-07",
       "operator": "OP001",
       "uwOrderGrpNo": "OD260803103631160003",
       "opOrderNo": "OP260803103631185005"
@@ -1823,6 +1829,7 @@ request
       "workflowCode": "WF00000009",
       "uwOrderNo": "SO260803103631188006",
       "orderType": "SW",
+      "estCompletionDate": "2026-08-07",
       "operator": "OP001",
       "uwOrderGrpNo": "OD260803103631160003",
       "opOrderNo": "OP260803103631188006"
