@@ -10,7 +10,7 @@ uw2-migration/unittrust/riskprofile/json_export/
 .ruff_cache/
 .DS_Store
 Thumbs.db
-
+fnz-docs/
 # Local git worktrees
 .worktrees/
 **/json_export/

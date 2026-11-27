@@ -52,6 +52,7 @@ password = <password>
 |---|---|
 | `dbo.TrnClientHoldingEOD` | `eod_service.trn_client_holding_eod` |
 | `dbo.TrnTrustEOD` | `eod_service.trn_trust_eod` |
+| `dbo.TrnClientBondHoldingEOD` | `eod_service.trn_client_bond_holding_eod` |
 
 目标表必须先由 Fund Service Flyway migration 创建。写入使用组合主键 upsert，同一日期可以重复执行。
 
@@ -76,7 +77,7 @@ python eod\migrate_eod_tables.py `
 
 ### 迁移单个月末
 
-同时迁移 Holding 和 Trust：
+同时迁移 Holding、Trust 和 Bond Holding：
 
 ```powershell
 python eod\migrate_eod_tables.py `
@@ -86,7 +87,22 @@ python eod\migrate_eod_tables.py `
   --batch-size 1000
 ```
 
-只迁移单张表时，将 `--table all` 改为 `--table holding` 或 `--table trust`。
+只迁移单张表时，将 `--table all` 改为 `--table holding`、`--table trust` 或 `--table bond`。
+
+### 迁移债券每日快照
+
+先运行 Fund Service Flyway `V1.77__bond_holding_eod_setup.sql`。债券表保留 v1 的全部 25 个字段、精度和 `(holding_no, holding_date)` 主键，`BFECode` / `BFESubCode` 按现有 EOD 约定映射为 `bfe_code` / `bfe_sub_code`。
+
+```powershell
+python eod\migrate_eod_tables.py --table bond --from-date 2024-07-01 --count-only
+python eod\migrate_eod_tables.py --table bond --from-date 2024-07-01 --batch-size 1000
+```
+
+Daily AUA 需要每日快照，不要仅导入月末。默认起始日期仍为 `2025-01-01`；导入更早历史必须显式传入 `--from-date`。上面日期来自本次源库最早记录，其他环境应先核对日期范围。按联合主键 upsert，重复执行会更新同一条快照，不增加重复行。
+
+Daily / Monthly AUA 债券金额按确认口径：MYR 展示优先取 `m_total_inv_amount`（投资金额，0 保留），仅为 NULL 时按 `entitled_unit × 历史债券价格 / 100 × 历史 SellRate` 回退。价格及 `DfCounter` 汇率取快照当日或之前的最近记录，汇率缺失沿用现有 AUA 的 1；缺价且无本币金额时，该行不贡献估值金额。配置为非 MYR 时使用目标币种估值，避免直接把 MYR 金额作为其他币种展示。所有债券计入 Bond 和 Total，沿用当前账户权限；只有债券的日期也参与 Daily AUA 分页。Monthly AUA 仅取自然月最后一天的快照，不累加每日金额，也不拿月中记录代替缺失月末。例如债券数据仅到 2025-12-11 时，12 月没有月末债券金额。
+
+数据库查询回归测试位于 Fund Service `DashboardDailyAuaRepositoryTest` 和 `DashboardMonthlyAuaRepositoryTest`。设置 `AUA_TEST_JDBC_URL`、`AUA_TEST_DB_USER`、`AUA_TEST_DB_PASSWORD` 后运行 `mvn test`，测试仅操作连接内临时表并回滚；未配置数据库时跳过该集成测试。
 
 ### 批量迁移多个月末
 
@@ -138,7 +154,7 @@ python -m py_compile eod\migrate_eod_tables.py
 
 ### 迁移后验证
 
-确认每个月两张表都有快照，并核对行数：
+按实际迁移范围核对 Holding、Trust 和 Bond Holding 的每日快照行数：
 
 ```sql
 SELECT 'holding' AS source,
@@ -152,15 +168,48 @@ SELECT 'trust',
        COUNT(*)
 FROM eod_service.trn_trust_eod
 GROUP BY trust_date::date
+UNION ALL
+SELECT 'bond',
+       holding_date::date,
+       COUNT(*)
+FROM eod_service.trn_client_bond_holding_eod
+GROUP BY holding_date::date
 ORDER BY snapshot_date, source;
 ```
 
 验证要求：
 
 - 源表和目标表的同日行数一致。
-- 快照日期均为自然月最后一天。
+- 使用月末迁移命令时，快照日期应为自然月最后一天；Daily AUA 的债券迁移需保留范围内所有每日快照。
 - 重复执行后行数不增加。
 - Advisor Dashboard 的 Monthly AUA 月份与迁移月份一致，并遵守最近 12 个完整月份的查询范围。
+- Daily AUA 的 Bond 金额应与当前用户账户范围内的债券快照汇总一致。
+
+债券源库统计（MSSQL）与目标库统计（PostgreSQL）可分别执行以下 SQL 对账；两端应使用相同日期范围：
+
+```sql
+-- MSSQL：示例范围包含 2024-07-01，不包含 2025-12-12。
+SELECT CAST(holding_date AS date) AS snapshot_date,
+       COUNT_BIG(*) AS row_count,
+       SUM(m_total_inv_amount) AS m_total_inv_amount,
+       COUNT_BIG(*) - COUNT_BIG(m_total_inv_amount) AS missing_m_amount_rows
+FROM dbo.TrnClientBondHoldingEOD
+WHERE holding_date >= '2024-07-01' AND holding_date < '2025-12-12'
+GROUP BY CAST(holding_date AS date)
+ORDER BY snapshot_date;
+```
+
+```sql
+-- PostgreSQL：对应相同范围，迁移只复制原值，不计算或回填估值。
+SELECT holding_date::date AS snapshot_date,
+       COUNT(*) AS row_count,
+       SUM(m_total_inv_amount) AS m_total_inv_amount,
+       COUNT(*) FILTER (WHERE m_total_inv_amount IS NULL) AS missing_m_amount_rows
+FROM eod_service.trn_client_bond_holding_eod
+WHERE holding_date >= DATE '2024-07-01' AND holding_date < DATE '2025-12-12'
+GROUP BY holding_date::date
+ORDER BY snapshot_date;
+```
 
 ## Risk Profile
 

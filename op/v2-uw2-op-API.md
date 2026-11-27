@@ -284,7 +284,7 @@ response
 
 #### 6.OP Rejects Orders -todo
 
-使用 `BOOKING_CONFIRMATION`，`status=0` 表示拒绝，主订单从 `WF00000005` 更新为 `WF00000015`。
+When OP sends `BOOKING_CONFIRMATION` with `status=0`, UWealth rejects the order and changes the main order's workflow code from `WF00000005` to `WF00000015`.
 
 ```http
 POST http://113.31.110.251:42157/openapi/fund/op/commands
@@ -596,17 +596,17 @@ response
 
 update workflow WF10
 
-每项只需 `uwOrderNo` 和 `workflowCode`。OP 首次结算只发送一条 WP7/A 通知，并附带账户和 IP；主订单仅完成一次。可再单独发送 WP3/B 通知，重复 PRS 成功通知打印 WARN 并返回成功，不会再次增加持仓或扣款。
+Each request item requires only `uwOrderNo` and `workflowCode`. For the initial settlement, OP sends a single WP7/A notification with the account and IP address. UWealth completes the main order once. OP can then send a separate WP3/B notification. If UWealth receives a duplicate PRS success notification, it logs a warning at `WARN` level and returns success without increasing the holdings or debiting the account again.
 
-OP 订单详情的「PRS 可选通知」提供以下三个按钮，均可跳过，不影响正常流程：
+The **PRS Optional Notifications** section on the OP order detail page provides three buttons. The order can complete normally without using any of them.
 
-| 按钮 | 发送账户 | 可点击阶段 |
+| Button | Sending account | When available |
 | --- | --- | --- |
-| WF05 第 2 次通知 | WP7 | 首次 BOOKING_TO_FUND_HOUSE 成功后、Booking confirmation 前 |
-| WF05 第 3 次通知 | WP7 | 首次 BOOKING_TO_FUND_HOUSE 成功后、Booking confirmation 前 |
-| WF10 第 2 次通知 | WP3 | 首次 Settlement 成功后 |
+| WF05 second notification | WP7 | After the first successful `BOOKING_TO_FUND_HOUSE` request and before booking confirmation |
+| WF05 third notification | WP7 | After the first successful `BOOKING_TO_FUND_HOUSE` request and before booking confirmation |
+| WF10 second notification | WP3 | After the first successful settlement |
 
-每次点击各发送一条独立 HTTP 请求并记录 request / response。全部点击时，WF05 共三次、WF10 共两次；已发送按钮禁用，失败可重试，补发不改变主订单状态或新增流程历史。两个额外 WF05 沿用步骤 3 的订单号、OP 订单号和账户信息，使用各自新的 `requestId`。
+Each click sends a separate HTTP request. OP records both the request and the response. Using all three buttons brings the totals to three WF05 notifications and two WF10 notifications, including the initial notifications. After a successful send, OP disables that button. A failed send can be retried. Additional notifications leave the main order status and workflow history unchanged. Both additional WF05 requests reuse the UWealth order number, OP order number and account details from step 3. Each uses a new `requestId`.
 
 ```http
 POST http://113.31.110.251:42157/openapi/fund/op/commands
@@ -651,7 +651,7 @@ response
 
 #### 6.OP Rejects Orders -todo
 
-使用 `BOOKING_CONFIRMATION`，`status=0` 表示拒绝，主订单从 `WF00000005` 更新为 `WF00000015`。 PRS 仅发送一条主订单拒绝通知。
+When OP sends `BOOKING_CONFIRMATION` with `status=0`, UWealth rejects the order and changes the main order's workflow code from `WF00000005` to `WF00000015`. For PRS, OP sends a single rejection notification for the main order.
 
 ```http
 POST http://113.31.110.251:42157/openapi/fund/op/commands
@@ -766,7 +766,7 @@ response
 
 #### 2.Buy entry confirm
 
-no update workflowCode（保持 WF00000004）
+The order's `workflowCode` remains `WF00000004`.
 
 ```http
 POST http://113.31.110.251:42157/openapi/fund/op/commands
@@ -972,7 +972,7 @@ response
 
 #### 6.OP Rejects Orders -todo
 
-使用 `BOOKING_CONFIRMATION`，`status=0` 表示拒绝，主订单从 `WF00000005` 更新为 `WF00000015`。
+When OP sends `BOOKING_CONFIRMATION` with `status=0`, UWealth rejects the order and changes the main order's workflow code from `WF00000005` to `WF00000015`.
 
 ```http
 POST http://113.31.110.251:42157/openapi/fund/op/commands
