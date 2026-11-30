@@ -9,7 +9,7 @@
 | 2026-10-21 | majie | 1. [update switch OP pull](#switch-op-pull)   workflowCode wf04->wf06 <br />2.[update switch 5.3 UPDATE_WORKFLOW](#switch-update-workflow) add SW wf09<br />3.[update withdrawal 4.1](#withdrawal-4-1) ，New return field added eg： { "bankAccountNo": "8007482524", "bankCode": "CIBBMYKL",} | V2.0 |
 | 2026-11-10 | majie | 1. [CLIENT_ONBOARDING - New account opening](#client-onboarding-new)<br />2. [CLIENT_ONBOARDING - Existing client coverage](#client-onboarding-existing)<br />3. [API-update_client_api](#update-client-api)<br />4. [API-get_rsp_client_trust (RSP_ACTIVE_QUERY)](#rsp-active-query)<br />5. [API-get_emandate_record](#get-emandate-record)<br />6. [API-get_rsp_client_trust (RSP_TRUST_QUERY)](#rsp-trust-query)<br />7. [API-insert_rsp_order](#insert-rsp-order)<br />8. [API-insert_rsp_order (reject)](#insert-rsp-order-reject)<br />9. [API-process_fund_info_api](#process-fund-info-api)<br />10. [API-process_fund_price_api](#process-fund-price-api)<br />11. [API-get_pymt_gateway_record](#get-pymt-gateway-record)<br />12. [API-currency_conversion](#currency-conversion)<br />13. [API-auto_withdrawal](#auto-withdrawal) | V2.0 |
 | 2026-11-25 | majie | [API-update_client_api](#update-client-api)<br />1. add field drb <br />2.MstClient MstClient2 MstClntPrd2 MstClntFBank this json ignore directly, if null | V2.0 |
-| 2026-11-27 | majie | Proposed CR: add the optional `estCompletionDate` to Buy/Sell booking and Switch workflow callbacks.<br />1. [Buy (Normal) booking](#buy-normal-booking)<br />2. [Buy (PRS) booking](#buy-prs-booking)<br />3. [Buy (EPF) booking](#buy-epf-booking)<br />4. [Sell booking](#sell-booking)<br />5. [Switch workflow](#switch-update-workflow-request) | V2.0 |
+| 2026-11-27 | majie | Proposed CR: add the optional `estCompletionDate` to Buy/Sell booking and individual Switch legs in workflow callbacks.<br />1. [Buy (Normal) booking](#buy-normal-booking)<br />2. [Buy (PRS) booking](#buy-prs-booking)<br />3. [Buy (EPF) booking](#buy-epf-booking)<br />4. [Sell booking](#sell-booking)<br />5. [Switch workflow](#switch-update-workflow-request) | V2.0 |
 
 
 
@@ -1801,6 +1801,8 @@ response
 
 #### 3.SW UPDATE_WORKFLOW <a id="switch-update-workflow-request"></a>
 
+Each leg can supply its own optional `estCompletionDate` (YYYY-MM-DD). Use `uwOrderNo` for the leg and `uwOrderGrpNo` for the shared Switch order.
+
 dev
 
 ```http
@@ -1829,7 +1831,7 @@ request
       "workflowCode": "WF00000009",
       "uwOrderNo": "SO260803103631188006",
       "orderType": "SW",
-      "estCompletionDate": "2026-08-07",
+      "estCompletionDate": "2026-08-12",
       "operator": "OP001",
       "uwOrderGrpNo": "OD260803103631160003",
       "opOrderNo": "OP260803103631188006"
