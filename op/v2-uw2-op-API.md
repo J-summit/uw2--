@@ -10,7 +10,7 @@
 | 2026-11-10 | majie | 1. [CLIENT_ONBOARDING - New account opening](#client-onboarding-new)<br />2. [CLIENT_ONBOARDING - Existing client coverage](#client-onboarding-existing)<br />3. [API-update_client_api](#update-client-api)<br />4. [API-get_rsp_client_trust (RSP_ACTIVE_QUERY)](#rsp-active-query)<br />5. [API-get_emandate_record](#get-emandate-record)<br />6. [API-get_rsp_client_trust (RSP_TRUST_QUERY)](#rsp-trust-query)<br />7. [API-insert_rsp_order](#insert-rsp-order)<br />8. [API-insert_rsp_order (reject)](#insert-rsp-order-reject)<br />9. [API-process_fund_info_api](#process-fund-info-api)<br />10. [API-process_fund_price_api](#process-fund-price-api)<br />11. [API-get_pymt_gateway_record](#get-pymt-gateway-record)<br />12. [API-currency_conversion](#currency-conversion)<br />13. [API-auto_withdrawal](#auto-withdrawal) | V2.0 |
 | 2026-11-25 | majie | [API-update_client_api](#update-client-api)<br />1. add field drb <br />2.MstClient MstClient2 MstClntPrd2 MstClntFBank this json ignore directly, if null | V2.0 |
 | 2026-11-27 | majie | Proposed CR: add the optional `estCompletionDate` to Buy/Sell booking and individual Switch legs in workflow callbacks.<br />1. [Buy (Normal) booking](#buy-normal-booking)<br />2. [Buy (PRS) booking](#buy-prs-booking)<br />3. [Buy (EPF) booking](#buy-epf-booking)<br />4. [Sell booking](#sell-booking)<br />5. [Switch workflow](#switch-update-workflow-request) | V2.0 |
-| 2026-12-07 | majie | 1. 7.3 Incorrect title,API-get_active_rsp_record  <br />2. [API-add-bankAccounts](#API-add-bankAccounts)   Real-time updates for client bankAccounts |  |
+| 2026-12-07 | majie | 1. 7.3 Incorrect title,API-get_active_rsp_record  <br />2. [API-add-bankAccounts](#api-add-bankaccounts)   Real-time updates for client bankAccounts |  |
 
 
 
@@ -3746,7 +3746,7 @@ response
 }
 ```
 
-#### 7.12 API-add-bankAccounts<a id="API-add-bankAccounts"></a>
+#### 7.12 API-add-bankAccounts <a id="api-add-bankaccounts"></a>
 
 dev
 
